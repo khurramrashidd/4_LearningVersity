@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="scholarships-page">
+    <h1>Scholarship Opportunities</h1>
+    <p>Explore available scholarships and apply to support your education.</p>
+
+    <!-- Enhanced Search Bar Section -->
+    <div class="scholarship-input">
+        <h2>Search Scholarships</h2>
+        <form id="scholarship-search-form" onsubmit="searchScholarships(event)">
+            <div class="input-field">
+                <label for="scholarship-type">Scholarship Type:</label>
+                <input type="text" id="scholarship-type" placeholder="e.g., Merit-Based, Need-Based" />
+            </div>
+            <div class="input-field">
+                <label for="scholarship-country">Country:</label>
+                <input type="text" id="scholarship-country" placeholder="e.g., India, USA, UK" />
+            </div>
+            <div class="input-field">
+                <label for="scholarship-college">College (Optional):</label>
+                <input type="text" id="scholarship-college" placeholder="e.g., Harvard, IIT" />
+            </div>
+            <div class="option-buttons">
+                <button type="submit">Search Scholarships</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scholarships List -->
+    <div class="scholarship-list">
+        <div class="scholarship-card">
+            <h2>Merit-Based Scholarship</h2>
+            <p>Awarded to students with outstanding academic achievements.</p>
+            <a href="https://www.fastweb.com/college-scholarships" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+        <div class="scholarship-card">
+            <h2>Need-Based Scholarship</h2>
+            <p>For students requiring financial assistance for their studies.</p>
+            <a href="https://www.scholars4dev.com/category/need-based-scholarships/" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+        <div class="scholarship-card">
+            <h2>Sports Scholarship</h2>
+            <p>Recognizing talented athletes for their contributions.</p>
+            <a href="https://www.athleticscholarships.net/" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+        <div class="scholarship-card">
+            <h2>Fulbright Scholarship</h2>
+            <p>International exchange program for postgraduate students.</p>
+            <a href="https://foreign.fulbrightonline.org/" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+        <div class="scholarship-card">
+            <h2>Commonwealth Scholarship</h2>
+            <p>For students from Commonwealth countries pursuing higher education.</p>
+            <a href="https://cscuk.fcdo.gov.uk/" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+        <div class="scholarship-card">
+            <h2>Erasmus+ Scholarship</h2>
+            <p>European scholarship program for international students.</p>
+            <a href="https://erasmus-plus.ec.europa.eu/" target="_blank" class="cta-button">Apply Now</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Search Scholarships based on the inputs
+    function searchScholarships(event) {
+        event.preventDefault();
+        const type = document.getElementById("scholarship-type").value.trim();
+        const country = document.getElementById("scholarship-country").value.trim();
+        const college = document.getElementById("scholarship-college").value.trim();
+
+        let query = "";
+        if (type) query += `${type} scholarship `;
+        if (country) query += `in ${country} `;
+        if (college) query += `at ${college} `;
+
+        if (query) {
+            const searchUrl = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            window.open(searchUrl, "_blank");
+        } else {
+            alert("Please fill at least one field to search for scholarships.");
+        }
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="literacy-page">
+    <h1>Global Literacy Rates</h1>
+    <p>Explore literacy rates by country, gender, or other categories.</p>
+
+    <!-- Search Bar -->
+    <div class="literacy-input">
+        <h2>Search Literacy Rates</h2>
+        <input type="text" id="country-search" placeholder="Enter country name (e.g., India)" />
+        <button onclick="searchLiteracy()">Search</button>
+    </div>
+
+    <!-- Literacy Rate Display -->
+    <div id="literacy-data" class="literacy-data">
+        <p>Use the search bar above or explore general statistics below.</p>
+    </div>
+</section>
+
+<script>
+    async function searchLiteracy() {
+        const country = document.getElementById("country-search").value.trim();
+        if (!country) {
+            alert("Please enter a country name.");
+            return;
+        }
+
+        const apiUrl = `https://api.worldbank.org/v2/country/${country}/indicator/SE.ADT.LITR.ZS?format=json`;
+
+        try {
+            const response = await fetch(apiUrl);
+            const data = await response.json();
+
+            if (data && data[1]) {
+                const literacyData = data[1][0];
+                const literacyRate = literacyData.value ? `${literacyData.value}%` : "Data not available";
+
+                document.getElementById("literacy-data").innerHTML = `
+                    <div class="literacy-card">
+                        <h2>${literacyData.country.value}</h2>
+                        <p><strong>Year:</strong> ${literacyData.date}</p>
+                        <p><strong>Literacy Rate:</strong> ${literacyRate}</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById("literacy-data").innerHTML = `<p>No data available for "${country}".</p>`;
+            }
+        } catch (error) {
+            console.error("Error fetching data:", error);
+            document.getElementById("literacy-data").innerHTML = `<p>Unable to fetch data. Please try again later.</p>`;
+        }
+    }
+</script>
+{% endblock %}

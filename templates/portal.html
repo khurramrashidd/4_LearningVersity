@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="portal-page">
+    <h1>Teacher-Student Portal</h1>
+    <p>Collaborate with teachers and peers in real-time discussions.</p>
+
+    <!-- Ask a Question Section -->
+    <div class="portal-content">
+        <textarea id="question-input" placeholder="Type your question here..."></textarea>
+        <button onclick="askQuestion()">Ask Question</button>
+    </div>
+
+    <!-- Questions and Replies Section -->
+    <div id="questions-list">
+        <h2>Questions & Replies</h2>
+        <ul id="questions-container"></ul>
+    </div>
+</section>
+
+<script>
+    // Ask a question and send to the server
+    async function askQuestion() {
+        const question = document.getElementById("question-input").value.trim();
+        if (!question) {
+            alert("Please type a question.");
+            return;
+        }
+
+        const response = await fetch("/ask-question", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question }),
+        });
+
+        if (response.ok) {
+            alert("Your question has been submitted!");
+            document.getElementById("question-input").value = "";
+            loadQuestions();
+        } else {
+            alert("Failed to submit the question.");
+        }
+    }
+
+    // Load questions and replies from the server
+    async function loadQuestions() {
+        const response = await fetch("/get-questions");
+        const questions = await response.json();
+
+        const questionsContainer = document.getElementById("questions-container");
+        questionsContainer.innerHTML = "";
+
+        questions.forEach((q) => {
+            const listItem = document.createElement("li");
+            listItem.innerHTML = `
+                <p><strong>Question:</strong> ${q.question}</p>
+                <p><strong>Reply:</strong> ${q.reply || "No reply yet"}</p>
+                <textarea placeholder="Write your reply..." data-id="${q.id}" class="reply-box"></textarea>
+                <button onclick="submitReply(${q.id})">Submit Reply</button>
+            `;
+            questionsContainer.appendChild(listItem);
+        });
+    }
+
+    // Submit a reply
+    async function submitReply(questionId) {
+        const replyBox = document.querySelector(`textarea[data-id="${questionId}"]`);
+        const reply = replyBox.value.trim();
+        if (!reply) {
+            alert("Please write a reply.");
+            return;
+        }
+
+        const response = await fetch("/submit-reply", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ questionId, reply }),
+        });
+
+        if (response.ok) {
+            alert("Your reply has been submitted!");
+            loadQuestions();
+        } else {
+            alert("Failed to submit the reply.");
+        }
+    }
+
+    // Load questions on page load
+    loadQuestions();
+</script>
+{% endblock %}

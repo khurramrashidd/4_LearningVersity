@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="languages-page">
+    <h1>Learn New Languages</h1>
+    <p>Explore our interactive language lessons and activities.</p>
+
+    <!-- Search Bar Section -->
+    <div class="language-input">
+        <h2>Search Your Language to Learn</h2>
+        <input type="text" id="language-search" placeholder="Enter a language (e.g., Spanish)" />
+        <div class="option-buttons">
+            <button onclick="searchYouTube()">Search Videos</button>
+            <button onclick="searchGoogle()">Search Notes</button>
+        </div>
+    </div>
+
+    <div class="language-list">
+        <div class="language-card">
+            <h2>Arabic</h2>
+            <p>Start your journey to learn Arabic, one of the world's oldest languages.</p>
+            <a href="https://www.youtube.com/results?search_query=arabic+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Arabic')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>French</h2>
+            <p>Master French pronunciation and vocabulary.</p>
+            <a href="https://www.youtube.com/results?search_query=french+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('French')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>German</h2>
+            <p>Discover the beauty of the German language.</p>
+            <a href="https://www.youtube.com/results?search_query=german+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('German')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>Malayalam</h2>
+            <p>Learn Malayalam, the beautiful Dravidian language spoken in Kerala.</p>
+            <a href="https://www.youtube.com/results?search_query=malayalam+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Malayalam')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>Sanskrit</h2>
+            <p>Explore the ancient and classical Sanskrit language.</p>
+            <a href="https://www.youtube.com/results?search_query=sanskrit+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Sanskrit')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>Spanish</h2>
+            <p>Learn basic Spanish phrases and grammar.</p>
+            <a href="https://www.youtube.com/results?search_query=spanish+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Spanish')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>Telugu</h2>
+            <p>Discover Telugu, one of the classical languages of India.</p>
+            <a href="https://www.youtube.com/results?search_query=telugu+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Telugu')">More Notes</button>
+        </div>
+        <div class="language-card">
+            <h2>Urdu</h2>
+            <p>Learn the poetic and expressive Urdu language.</p>
+            <a href="https://www.youtube.com/results?search_query=urdu+language+lessons+for+beginners" target="_blank" class="cta-button">Start Learning</a>
+            <button class="more-notes" onclick="searchNotes('Urdu')">More Notes</button>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Search YouTube for language learning videos
+    function searchYouTube() {
+        const language = document.getElementById("language-search").value.trim();
+        if (language) {
+            const youtubeUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(language)}+language+lessons+for+beginners`;
+            window.open(youtubeUrl, "_blank");
+        } else {
+            alert("Please enter a language to search.");
+        }
+    }
+
+    // Search Google for language learning notes
+    function searchGoogle() {
+        const language = document.getElementById("language-search").value.trim();
+        if (language) {
+            const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(language)}+language+notes`;
+            window.open(googleUrl, "_blank");
+        } else {
+            alert("Please enter a language to search.");
+        }
+    }
+
+    // Search Google notes for a specific language
+    function searchNotes(language) {
+        const googleUrl = `https://www.google.com/search?q=${encodeURIComponent(language)}+language+notes`;
+        window.open(googleUrl, "_blank");
+    }
+</script>
+{% endblock %}

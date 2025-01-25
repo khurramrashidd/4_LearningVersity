@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="courses-page">
+    <div class="floating-section">
+        <h1>Explore Our Courses</h1>
+        <p>Find courses tailored to your academic level and interests.</p>
+
+        <!-- Search Bar Section -->
+        <div class="course-input">
+            <h2>Search for a Subject</h2>
+            <input type="text" id="course-search" placeholder="Enter a subject (e.g., Physics)" />
+            <div class="option-buttons">
+                <button onclick="searchYouTube()">YouTube Videos</button>
+                <button onclick="searchCoursera()">Coursera</button>
+                <button onclick="searchUdemy()">Udemy</button>
+                <button onclick="searchGoogle()">Google Search</button>
+            </div>
+        </div>
+
+        <!-- Academic Levels Section -->
+        <div class="levels">
+            <h2>Choose Your Academic Level</h2>
+            <div class="level-tabs">
+                <button onclick="showLevel('pre-nursery')">Pre-Nursery</button>
+                <button onclick="showLevel('middle-school')">Middle School</button>
+                <button onclick="showLevel('high-school')">High School</button>
+                <button onclick="showLevel('graduate')">Graduate</button>
+                <button onclick="showLevel('post-graduate')">Post-Graduate</button>
+                <button onclick="showLevel('phd')">PhD</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Courses for Each Level -->
+    <div id="pre-nursery" class="level-content" style="display: none;">
+        <h2>Pre-Nursery Courses</h2>
+        <div class="course-list">
+            <div class="course-card">
+                <h2>Alphabet Learning</h2>
+                <p>Interactive games and songs to learn alphabets.</p>
+                <a href="https://www.starfall.com/h/abcs/" target="_blank" class="cta-button">Learn Now</a>
+            </div>
+            <div class="course-card">
+                <h2>Basic Numbers</h2>
+                <p>Engaging activities to introduce numbers.</p>
+                <a href="https://www.education.com/games/number-sense/" target="_blank" class="cta-button">Learn Now</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="middle-school" class="level-content" style="display: none;">
+        <h2>Middle School Courses</h2>
+        <div class="course-list">
+            <div class="course-card">
+                <h2>Mathematics</h2>
+                <p>Master fractions, decimals, and basic algebra.</p>
+                <a href="https://www.khanacademy.org/math" target="_blank" class="cta-button">Learn Now</a>
+            </div>
+            <div class="course-card">
+                <h2>Science</h2>
+                <p>Explore experiments and fundamental scientific concepts.</p>
+                <a href="https://www.edx.org/learn/science" target="_blank" class="cta-button">Learn Now</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Show courses for the selected level
+    function showLevel(level) {
+        document.querySelectorAll(".level-content").forEach((content) => {
+            content.style.display = "none";
+        });
+        document.getElementById(level).style.display = "block";
+    }
+
+    // Search functions
+    function searchYouTube() {
+        const subject = document.getElementById("course-search").value.trim();
+        if (subject) {
+            window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(subject)}+courses`, "_blank");
+        } else {
+            alert("Please enter a subject to search.");
+        }
+    }
+
+    function searchCoursera() {
+        const subject = document.getElementById("course-search").value.trim();
+        if (subject) {
+            window.open(`https://www.coursera.org/search?query=${encodeURIComponent(subject)}`, "_blank");
+        } else {
+            alert("Please enter a subject to search.");
+        }
+    }
+
+    function searchUdemy() {
+        const subject = document.getElementById("course-search").value.trim();
+        if (subject) {
+            window.open(`https://www.udemy.com/courses/search/?q=${encodeURIComponent(subject)}`, "_blank");
+        } else {
+            alert("Please enter a subject to search.");
+        }
+    }
+
+    function searchGoogle() {
+        const subject = document.getElementById("course-search").value.trim();
+        if (subject) {
+            window.open(`https://www.google.com/search?q=${encodeURIComponent(subject)}+courses`, "_blank");
+        } else {
+            alert("Please enter a subject to search.");
+        }
+    }
+</script>
+{% endblock %}

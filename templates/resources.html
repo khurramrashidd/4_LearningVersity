@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="resources-page">
+    <h1>Educational Resources</h1>
+    <p>Access and share resources to enhance your learning experience.</p>
+
+    <!-- Search Bar Section -->
+    <div class="resource-input">
+        <h2>Search for Notes</h2>
+        <input type="text" id="resource-search" placeholder="Enter a topic (e.g., Algebra, Physics)" />
+        <div class="option-buttons">
+            <button onclick="searchResources()">Search Notes</button>
+        </div>
+    </div>
+
+    <!-- Resources List -->
+    <div id="resource-list" class="resource-list">
+        <div class="resource-card">
+            <h2>Algebra Notes</h2>
+            <a href="https://ndl.iitkgp.ac.in/" target="_blank" class="cta-button">Access Now</a>
+        </div>
+        <div class="resource-card">
+            <h2>Science Experiments</h2>
+            <a href="https://ndl.iitkgp.ac.in/" target="_blank" class="cta-button">Access Now</a>
+        </div>
+        <div class="resource-card">
+            <h2>World History Guide</h2>
+            <a href="https://ndl.iitkgp.ac.in/" target="_blank" class="cta-button">Access Now</a>
+        </div>
+        <div class="resource-card">
+            <h2>Programming Basics</h2>
+            <a href="https://ndl.iitkgp.ac.in/" target="_blank" class="cta-button">Access Now</a>
+        </div>
+        <div class="resource-card">
+            <h2>Environmental Science</h2>
+            <a href="https://ndl.iitkgp.ac.in/" target="_blank" class="cta-button">Access Now</a>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Function to search and replace resources dynamically
+    function searchResources() {
+        const keyword = document.getElementById("resource-search").value.trim();
+        if (keyword) {
+            const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(keyword)}+notes`;
+            window.open(googleSearchUrl, "_blank");
+
+            // Simulating dynamic search result updates (replace this with API calls if available)
+            const resourceList = document.getElementById("resource-list");
+            resourceList.innerHTML = `
+                <div class="resource-card">
+                    <h2>${keyword} Notes</h2>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(keyword)}+notes" target="_blank" class="cta-button">Access Now</a>
+                </div>
+                <div class="resource-card">
+                    <h2>${keyword} Guides</h2>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(keyword)}+guides" target="_blank" class="cta-button">Access Now</a>
+                </div>
+                <div class="resource-card">
+                    <h2>${keyword} Study Material</h2>
+                    <a href="https://www.google.com/search?q=${encodeURIComponent(keyword)}+study+material" target="_blank" class="cta-button">Access Now</a>
+                </div>
+            `;
+        } else {
+            alert("Please enter a topic to search for notes.");
+        }
+    }
+</script>
+{% endblock %}

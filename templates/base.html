@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearningVersity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Colorful Navigation Bar -->
+    <nav class="navbar">
+        <a href="/">Home</a>
+        <a href="/courses">Courses</a>
+        <a href="/quizzes">Quizzes</a>
+        <a href="/scholarships">Scholarships</a>
+        <a href="/portal">Portal</a>
+        <a href="/resources">Resources</a>
+        <a href="/languages">Languages</a>
+        <a href="/literacy-tracker">Literacy</a>
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact</a>
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="footer">
+        <p>© 2025 LearningVersity - Empowering Education for All | By Khurram Rashid </p>
+    </footer>
+</body>
+</html>

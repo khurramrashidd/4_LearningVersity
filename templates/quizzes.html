@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="quizzes-page">
+    <h1>Test Your Knowledge</h1>
+    <p>Answer one question at a time and see your results immediately!</p>
+
+    <!-- Quiz Question Section -->
+    <div id="quiz-container" class="quiz-card">
+        <h3 id="quiz-question">Loading question...</h3>
+        <div id="quiz-options" class="quiz-options"></div>
+    </div>
+
+    <!-- Feedback and Next Button -->
+    <p id="quiz-feedback" style="font-weight: bold; margin-top: 20px;"></p>
+    <button id="next-question-btn" onclick="loadNextQuestion()" style="display: none;">Next Question</button>
+</section>
+
+<script>
+    let currentQuestionIndex = 0;
+    let questions = [];
+
+    // Fetch Questions from API
+    async function fetchQuestions() {
+        const response = await fetch("https://opentdb.com/api.php?amount=5&type=multiple");
+        const data = await response.json();
+        questions = data.results;
+        loadNextQuestion();
+    }
+
+    // Load the Next Question
+    function loadNextQuestion() {
+        if (currentQuestionIndex >= questions.length) {
+            document.getElementById("quiz-container").innerHTML = "<h3>Quiz Complete! Great job!</h3>";
+            document.getElementById("next-question-btn").style.display = "none";
+            document.getElementById("quiz-feedback").textContent = "";
+            return;
+        }
+
+        const questionData = questions[currentQuestionIndex];
+        const questionContainer = document.getElementById("quiz-container");
+        const optionsContainer = document.getElementById("quiz-options");
+        const feedback = document.getElementById("quiz-feedback");
+        const nextButton = document.getElementById("next-question-btn");
+
+        // Clear previous question content
+        feedback.textContent = "";
+        nextButton.style.display = "none";
+        optionsContainer.innerHTML = "";
+
+        // Display the new question
+        questionContainer.querySelector("#quiz-question").textContent = `${currentQuestionIndex + 1}. ${questionData.question}`;
+
+        // Display the options
+        const allAnswers = [...questionData.incorrect_answers, questionData.correct_answer].sort(() => Math.random() - 0.5);
+        allAnswers.forEach((answer) => {
+            const button = document.createElement("button");
+            button.textContent = answer;
+            button.classList.add("quiz-option");
+            button.onclick = () => checkAnswer(button, questionData.correct_answer, questionData);
+            optionsContainer.appendChild(button);
+        });
+    }
+
+    // Check the Answer
+    function checkAnswer(button, correctAnswer, questionData) {
+        const userAnswer = button.textContent;
+        const feedback = document.getElementById("quiz-feedback");
+        const nextButton = document.getElementById("next-question-btn");
+
+        // Disable all options
+        document.querySelectorAll(".quiz-option").forEach((btn) => (btn.disabled = true));
+
+        if (userAnswer === correctAnswer) {
+            feedback.textContent = "Correct! Well done.";
+            feedback.style.color = "green";
+        } else {
+            feedback.textContent = `Wrong! The correct answer is: ${correctAnswer}.`;
+            feedback.style.color = "red";
+
+            // Add a link for explanation
+            const explanationLink = document.createElement("a");
+            explanationLink.href = `https://www.google.com/search?q=${encodeURIComponent(questionData.question)}`;
+            explanationLink.textContent = " Learn more here.";
+            explanationLink.target = "_blank";
+            feedback.appendChild(explanationLink);
+        }
+
+        // Show Next Question button
+        nextButton.style.display = "block";
+        currentQuestionIndex++;
+    }
+
+    // Fetch and Start the Quiz
+    fetchQuestions();
+</script>
+{% endblock %}
