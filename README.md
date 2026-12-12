@@ -1,5 +1,8 @@
 # LearningVersity
 
+**Live demo:** https://four-learningversity.onrender.com (free Render plan, so the first load can take about a minute)
+
+
 Welcome to **LearningVersity**, a web application designed to enhance learning experiences by providing access to educational resources, interactive tools, and a collaborative environment for students and educators.
 
 Live here: https://four-learningversity.onrender.com/ 
