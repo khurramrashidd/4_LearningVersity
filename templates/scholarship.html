@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import share with context %}
+{% block title %}{{ tr(s.name) }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/scholarships">{{ t('nav_scholarships') }}</a></p><h1>{{ tr(s.name) }}</h1><p>{{ s.by }}</p></div></section>
+<div class="wrap section narrow">
+  <div class="card">
+    <p class="amount big">{{ icon('rupee', 20) }} {{ tr(s.amount) }}</p>
+    <h2>{{ t('sch_who') }}</h2><p>{{ tr(s.who) }}</p>
+    {% if s.income %}<p>{{ t('income_upto', n=s.income) }}</p>{% endif %}
+    <h2>{{ t('sch_when') }}</h2><p>{{ tr(s.window) }}</p>
+    <p class="status-line">{{ tr(s.status) }}</p>
+    <div class="row"><a class="btn" href="{{ s.apply }}" target="_blank" rel="noopener">{{ icon('external', 16) }} {{ t('apply_official') }}</a><a class="btn btn-ghost" href="{{ s.info }}" target="_blank" rel="noopener">{{ t('official_info') }}</a></div>
+    <p class="small muted">{{ t('sch_checked', d=checked) }} {{ t('sch_verify') }}</p>
+  </div>
+  <div class="card section">
+    <h2>{{ icon('bell', 20) }} {{ t('remind_me') }}</h2>
+    {% if user %}
+    <form method="post" action="/me/saved" class="post-form plain grid3">
+      <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="slug" value="{{ s.slug }}"><input type="hidden" name="back" value="{{ request.path }}">
+      <label class="field">{{ t('my_deadline') }}<input type="date" name="deadline" min="{{ date_local() }}" value="{{ saved.deadline if saved else '' }}"></label>
+      <label class="field">{{ t('note') }}<input name="note" maxlength="120" value="{{ saved.note if saved else '' }}"></label>
+      <label class="field"><span>&nbsp;</span><button class="btn" type="submit">{{ icon('bookmark', 16) }} {{ t('save_remind') }}</button></label>
+    </form>
+    <p class="small muted">{{ t('remind_how') }}</p>
+    {% if saved %}<form method="post" action="/me/saved"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="slug" value="{{ s.slug }}"><input type="hidden" name="do" value="remove"><input type="hidden" name="back" value="{{ request.path }}"><button class="btn btn-small btn-ghost" type="submit">{{ t('remove') }}</button></form>{% endif %}
+    {% else %}<p>{{ t('remind_login') }} <a href="/login?next={{ request.path }}">{{ t('nav_login') }}</a></p>{% endif %}
+  </div>
+  {{ share(APP_URL ~ '/scholarships/' ~ s.slug, tr(s.name)) }}
+  <div class="flash flash-info small">{{ icon('shield', 14) }} {{ t('sch_scam') }}</div>
+</div>
+{% endblock %}

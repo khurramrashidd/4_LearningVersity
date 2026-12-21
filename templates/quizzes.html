@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, subject_select with context %}
+{% block title %}{{ t('quizzes_title') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('quizzes_title') }}</h1><p>{{ t('quizzes_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="grid3">
+    <a class="card tile big-tile" href="/daily">{{ icon('target', 28) }}<b>{{ t('nav_daily') }}</b><small>{{ t('daily_d') }}</small><span class="streak-chip" data-streak-chip></span></a>
+    <a class="card tile big-tile" href="/mock">{{ icon('timer', 28) }}<b>{{ t('nav_mock') }}</b><small>{{ t('mock_d') }}</small></a>
+    <a class="card tile big-tile" href="/practice/ai">{{ icon('sparkle', 28) }}<b>{{ t('nav_ai_practice') }}</b><small>{{ t('ai_practice_d') }}</small></a>
+  </div>
+
+  <h2 class="section">{{ t('practice_by_class') }}</h2>
+  <div class="level-grid">
+    {% for lv in ('p', 'm', 's', 'h', 'g') %}
+    <div class="card level-card">
+      <h3>{{ t(LEVEL_KEYS[lv]) }}</h3>
+      <div class="chips">
+        <a class="chip" href="/practice?level={{ lv }}">{{ t('all_subjects') }} ({{ counts[lv].values()|sum }})</a>
+        {% for s, n in counts[lv].items() %}<a class="chip" href="/practice?level={{ lv }}&subject={{ s }}">{{ t('subj_' ~ s) }} ({{ n }})</a>{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="card section" id="gk">
+    <h2>{{ icon('globe', 22) }} {{ t('trivia_t') }}</h2>
+    <p class="muted">{{ t('trivia_d') }}</p>
+    <div class="row">
+      <select data-trivia-cat>
+        <option value="9">{{ t('trivia_general') }}</option><option value="17">{{ t('trivia_science') }}</option>
+        <option value="19">{{ t('trivia_maths') }}</option><option value="22">{{ t('trivia_geography') }}</option>
+        <option value="23">{{ t('trivia_history') }}</option><option value="18">{{ t('trivia_computers') }}</option>
+      </select>
+      <button class="btn" type="button" data-trivia-go>{{ icon('play', 16) }} {{ t('trivia_go') }}</button>
+    </div>
+    <div data-trivia-out class="section"></div>
+  </div>
+
+  <div class="card section">
+    <h2>{{ icon('users', 22) }} {{ t('join_t') }}</h2><p>{{ t('join_d') }}</p>
+    <form class="row" method="get" action="/join"><input name="code" maxlength="6" placeholder="ABC123" class="code-in" aria-label="{{ t('join_code') }}" autocomplete="off"><button class="btn" type="submit">{{ t('join_go') }}</button></form>
+  </div>
+</div>
+{% endblock %}

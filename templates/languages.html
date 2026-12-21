@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_languages') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('languages_title') }}</h1><p>{{ t('languages_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="card phrase-card">
+    <p class="eyebrow">{{ t('phrase_today') }}</p>
+    <div class="grid3">
+      <div><b lang="en">{{ phrase.en }}</b><button class="iconbtn" type="button" data-speak="{{ phrase.en }}" data-speak-lang="en" aria-label="English">{{ icon('speaker', 16) }}</button></div>
+      <div><b lang="hi">{{ phrase.hi }}</b><button class="iconbtn" type="button" data-speak="{{ phrase.hi }}" data-speak-lang="hi" aria-label="हिन्दी">{{ icon('speaker', 16) }}</button></div>
+      <div dir="rtl"><b lang="ur">{{ phrase.ur }}</b><button class="iconbtn" type="button" data-speak="{{ phrase.ur }}" data-speak-lang="ur" aria-label="اردو">{{ icon('speaker', 16) }}</button></div>
+    </div>
+  </div>
+  <h2 class="section">{{ t('common_words') }}</h2>
+  <div class="table-wrap"><table class="word-table"><thead><tr><th>English</th><th>हिन्दी</th><th>اردو</th></tr></thead><tbody>
+  {% for w in data.words %}<tr><td><button class="linkbtn" type="button" data-speak="{{ w.en }}" data-speak-lang="en">{{ w.en }}</button></td>
+    <td lang="hi"><button class="linkbtn" type="button" data-speak="{{ w.hi }}" data-speak-lang="hi">{{ w.hi }}</button></td>
+    <td lang="ur" dir="rtl"><button class="linkbtn" type="button" data-speak="{{ w.ur }}" data-speak-lang="ur">{{ w.ur }}</button></td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="small muted">{{ t('tap_to_hear') }} <a href="/flashcards">{{ t('practise_flashcards') }}</a> · <a href="/learn">{{ t('learn_letters') }}</a></p>
+
+  <h2 class="section">{{ t('world_langs') }}</h2>
+  <p class="muted">{{ t('world_langs_d') }}</p>
+  <form class="card filter-bar" data-lang-search><input name="q" maxlength="40" placeholder="{{ t('lang_search_ph') }}" required>
+    <button class="btn" type="submit" name="where" value="youtube">YouTube</button><button class="btn btn-ghost" type="submit" name="where" value="google">Google</button></form>
+  <div class="chips">{% for l in data.world %}<a class="chip" href="https://www.youtube.com/results?search_query={{ (l ~ ' language lessons for beginners')|urlencode }}" target="_blank" rel="noopener">{{ l }}</a>{% endfor %}</div>
+</div>
+{% endblock %}

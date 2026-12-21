@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_device.html" import device_note with context %}
+{% block title %}{{ t('nav_planner') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('planner_title') }}</h1><p>{{ t('planner_sub') }}</p></div></section>
+<div class="wrap section">
+  {{ device_note() }}
+  <div class="planner-grid">
+    <div>
+      <div class="card">
+        <h2>{{ icon('check', 20) }} {{ t('plan_today') }}</h2>
+        <form class="task-form row" data-task-form>
+          <input name="title" maxlength="80" required placeholder="{{ t('task_ph') }}" aria-label="{{ t('task_ph') }}">
+          <select name="subject" aria-label="{{ t('choose_subject') }}">{% for s in ('maths', 'science', 'english', 'social', 'hindi', 'urdu', 'computers', 'other') %}<option value="{{ s }}">{{ t('dsub_' ~ s) }}</option>{% endfor %}</select>
+          <input type="date" name="due" value="{{ date_local() }}" aria-label="{{ t('task_due') }}">
+          <button class="btn" type="submit">{{ icon('plus', 16) }}</button>
+        </form>
+        <ul class="task-list" data-task-list data-empty="{{ t('no_tasks') }}"></ul>
+        <details class="small"><summary>{{ t('done_tasks') }}</summary><ul class="task-list done" data-task-done></ul></details>
+      </div>
+      <div class="card section">
+        <h2>{{ icon('chart', 20) }} {{ t('my_scores') }}</h2>
+        <div data-score-list data-empty="{{ t('no_scores') }}"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card pomo" data-pomo>
+        <h2>{{ icon('timer', 20) }} {{ t('pomo_t') }}</h2>
+        <p class="pomo-time" data-pomo-time>25:00</p>
+        <p class="pomo-label" data-pomo-label>{{ t('pomo_focus') }}</p>
+        <div class="row center-row">
+          <button class="btn btn-amber" type="button" data-pomo-start>{{ icon('play', 16) }} {{ t('pomo_start') }}</button>
+          <button class="btn btn-ghost" type="button" data-pomo-reset>{{ t('pomo_reset') }}</button>
+        </div>
+        <div class="row center-row small">
+          <label>{{ t('pomo_focus_min') }} <input type="number" min="5" max="90" value="25" data-pomo-focus class="mini-num"></label>
+          <label>{{ t('pomo_break_min') }} <input type="number" min="1" max="30" value="5" data-pomo-break class="mini-num"></label>
+        </div>
+        <p class="small muted">{{ t('pomo_today') }} <b data-pomo-count>0</b></p>
+      </div>
+      <div class="card section streak-card">
+        <h2>{{ icon('flame', 20) }} {{ t('streak_t') }}</h2>
+        <p class="streak-big"><b data-streak>0</b> {{ t('days') }}</p>
+        <div class="week-strip" data-week-strip></div>
+        <div class="badges" data-badges data-labels="{{ {3: t('badge_3'), 7: t('badge_7'), 30: t('badge_30'), 100: t('badge_100')}|tojson|forceescape }}"></div>
+        <p class="small muted">{{ t('streak_how') }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="planner-text">{{ {"done": t('task_done'), "del": t('delete'), "late": t('task_late'), "today": t('today'), "focus": t('pomo_focus'), "break": t('pomo_break'), "start": t('pomo_start'), "pause": t('pomo_pause'), "subjects": {"maths": t('dsub_maths'), "science": t('dsub_science'), "english": t('dsub_english'), "social": t('dsub_social'), "hindi": t('dsub_hindi'), "urdu": t('dsub_urdu'), "computers": t('dsub_computers'), "other": t('dsub_other')}, "modes": {"practice": t('nav_practice'), "daily": t('nav_daily'), "mock": t('nav_mock'), "trivia": t('trivia_t'), "class": t('nav_join'), "ai": t('nav_ai_practice')} }|tojson }}</script>
+{% endblock %}

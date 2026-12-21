@@ -1,0 +1,275 @@
+{
+ "checked": "21 December 2026",
+ "items": [
+  {
+   "slug": "swayam",
+   "name": "SWAYAM",
+   "url": "https://swayam.gov.in",
+   "levels": [
+    "s",
+    "h",
+    "ug",
+    "pg"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Free online courses from Class 9 to postgraduate level by Indian universities; a small fee only for the certificate exam.",
+    "hi": "भारतीय विश्वविद्यालयों के कक्षा 9 से स्नातकोत्तर तक के मुफ़्त ऑनलाइन कोर्स; केवल प्रमाणपत्र परीक्षा की छोटी फ़ीस।",
+    "ur": "بھارتی یونیورسٹیوں کے جماعت 9 سے پوسٹ گریجویٹ تک کے مفت آن لائن کورس؛ صرف سرٹیفکیٹ امتحان کی معمولی فیس۔"
+   }
+  },
+  {
+   "slug": "nptel",
+   "name": "NPTEL",
+   "url": "https://nptel.ac.in",
+   "levels": [
+    "h",
+    "ug",
+    "pg"
+   ],
+   "langs": [
+    "en"
+   ],
+   "about": {
+    "en": "Engineering, science and humanities courses from the IITs and IISc; free to learn, optional paid exam for a certificate.",
+    "hi": "आईआईटी और आईआईएससी के इंजीनियरिंग, विज्ञान और मानविकी कोर्स; सीखना मुफ़्त, प्रमाणपत्र के लिए वैकल्पिक सशुल्क परीक्षा।",
+    "ur": "آئی آئی ٹی اور آئی آئی ایس سی کے انجینئرنگ، سائنس اور ہیومینٹیز کورس؛ سیکھنا مفت، سرٹیفکیٹ کے لیے اختیاری فیس والا امتحان۔"
+   }
+  },
+  {
+   "slug": "diksha",
+   "name": "DIKSHA",
+   "url": "https://diksha.gov.in",
+   "levels": [
+    "p",
+    "m",
+    "s",
+    "h"
+   ],
+   "langs": [
+    "en",
+    "hi",
+    "ur"
+   ],
+   "about": {
+    "en": "Lessons, videos and practice linked to NCERT and state textbooks for Class 1–12, in many Indian languages.",
+    "hi": "कक्षा 1–12 की एनसीईआरटी और राज्य पाठ्यपुस्तकों से जुड़े पाठ, वीडियो और अभ्यास, कई भारतीय भाषाओं में।",
+    "ur": "جماعت 1–12 کی این سی ای آر ٹی اور ریاستی نصابی کتابوں سے جڑے اسباق، ویڈیو اور مشقیں، کئی بھارتی زبانوں میں۔"
+   }
+  },
+  {
+   "slug": "ncert",
+   "name": "NCERT textbooks",
+   "url": "https://ncert.nic.in/textbook.php",
+   "levels": [
+    "p",
+    "m",
+    "s",
+    "h"
+   ],
+   "langs": [
+    "en",
+    "hi",
+    "ur"
+   ],
+   "about": {
+    "en": "Free PDF textbooks for Class 1–12 in English, Hindi and Urdu.",
+    "hi": "कक्षा 1–12 की मुफ़्त PDF पाठ्यपुस्तकें, अंग्रेज़ी, हिंदी और उर्दू में।",
+    "ur": "جماعت 1–12 کی مفت PDF نصابی کتابیں، انگریزی، ہندی اور اردو میں۔"
+   }
+  },
+  {
+   "slug": "epathshala",
+   "name": "e-Pathshala",
+   "url": "https://epathshala.nic.in",
+   "levels": [
+    "p",
+    "m",
+    "s",
+    "h"
+   ],
+   "langs": [
+    "en",
+    "hi",
+    "ur"
+   ],
+   "about": {
+    "en": "NCERT books, audio and video on the web and in an app.",
+    "hi": "वेब और ऐप पर एनसीईआरटी की किताबें, ऑडियो और वीडियो।",
+    "ur": "ویب اور ایپ پر این سی ای آر ٹی کی کتابیں، آڈیو اور ویڈیو۔"
+   }
+  },
+  {
+   "slug": "nios",
+   "name": "NIOS (open schooling)",
+   "url": "https://www.nios.ac.in",
+   "levels": [
+    "s",
+    "h"
+   ],
+   "langs": [
+    "en",
+    "hi",
+    "ur"
+   ],
+   "about": {
+    "en": "Study for Class 10 or 12 at your own pace, plus vocational courses; good if you left school.",
+    "hi": "अपनी गति से कक्षा 10 या 12 की पढ़ाई और व्यावसायिक कोर्स; स्कूल छूट गया हो तो अच्छा विकल्प।",
+    "ur": "اپنی رفتار سے جماعت 10 یا 12 کی پڑھائی اور پیشہ ورانہ کورس؛ اسکول چھوٹ گیا ہو تو اچھا راستہ۔"
+   }
+  },
+  {
+   "slug": "ndli",
+   "name": "National Digital Library of India",
+   "url": "https://ndl.iitkgp.ac.in",
+   "levels": [
+    "m",
+    "s",
+    "h",
+    "ug",
+    "pg"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Millions of free books, papers and videos in one search.",
+    "hi": "एक ही खोज में लाखों मुफ़्त किताबें, शोधपत्र और वीडियो।",
+    "ur": "ایک ہی تلاش میں لاکھوں مفت کتابیں، مقالے اور ویڈیو۔"
+   }
+  },
+  {
+   "slug": "swayamprabha",
+   "name": "SWAYAM Prabha (TV)",
+   "url": "https://swayamprabha.gov.in",
+   "levels": [
+    "s",
+    "h",
+    "ug"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Free educational TV channels by DTH: watch lessons without internet.",
+    "hi": "DTH पर मुफ़्त शैक्षिक टीवी चैनल: बिना इंटरनेट पाठ देखें।",
+    "ur": "DTH پر مفت تعلیمی ٹی وی چینل: انٹرنیٹ کے بغیر اسباق دیکھیں۔"
+   }
+  },
+  {
+   "slug": "epgp",
+   "name": "e-PG Pathshala",
+   "url": "https://epgp.inflibnet.ac.in",
+   "levels": [
+    "pg"
+   ],
+   "langs": [
+    "en"
+   ],
+   "about": {
+    "en": "Postgraduate study material in dozens of subjects.",
+    "hi": "दर्जनों विषयों में स्नातकोत्तर अध्ययन सामग्री।",
+    "ur": "درجنوں مضامین میں پوسٹ گریجویٹ مطالعاتی مواد۔"
+   }
+  },
+  {
+   "slug": "khan",
+   "name": "Khan Academy",
+   "url": "https://www.khanacademy.org",
+   "levels": [
+    "p",
+    "m",
+    "s",
+    "h"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Free maths, science and computing lessons with practice, some in Hindi.",
+    "hi": "अभ्यास के साथ मुफ़्त गणित, विज्ञान और कंप्यूटिंग पाठ, कुछ हिंदी में।",
+    "ur": "مشق کے ساتھ مفت ریاضی، سائنس اور کمپیوٹنگ اسباق، کچھ ہندی میں۔"
+   }
+  },
+  {
+   "slug": "skillindia",
+   "name": "Skill India Digital Hub",
+   "url": "https://www.skillindiadigital.gov.in",
+   "levels": [
+    "s",
+    "h",
+    "ug"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Free skill courses, ITI and apprenticeship information.",
+    "hi": "मुफ़्त कौशल कोर्स, आईटीआई और अप्रेंटिसशिप की जानकारी।",
+    "ur": "مفت ہنر کورس، آئی ٹی آئی اور اپرنٹس شپ کی معلومات۔"
+   }
+  },
+  {
+   "slug": "spoken",
+   "name": "Spoken Tutorial (IIT Bombay)",
+   "url": "https://spoken-tutorial.org",
+   "levels": [
+    "m",
+    "s",
+    "h",
+    "ug"
+   ],
+   "langs": [
+    "en",
+    "hi"
+   ],
+   "about": {
+    "en": "Free software and coding tutorials in many Indian languages.",
+    "hi": "कई भारतीय भाषाओं में मुफ़्त सॉफ़्टवेयर और कोडिंग ट्यूटोरियल।",
+    "ur": "کئی بھارتی زبانوں میں مفت سافٹ ویئر اور کوڈنگ ٹیوٹوریل۔"
+   }
+  },
+  {
+   "slug": "freecodecamp",
+   "name": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org",
+   "levels": [
+    "s",
+    "h",
+    "ug"
+   ],
+   "langs": [
+    "en"
+   ],
+   "about": {
+    "en": "Learn web development and programming for free, with free certifications.",
+    "hi": "मुफ़्त में वेब डेवलपमेंट और प्रोग्रामिंग सीखें, मुफ़्त प्रमाणपत्रों के साथ।",
+    "ur": "مفت میں ویب ڈیولپمنٹ اور پروگرامنگ سیکھیں، مفت سرٹیفکیٹ کے ساتھ۔"
+   }
+  },
+  {
+   "slug": "coursera",
+   "name": "Coursera / edX (audit free)",
+   "url": "https://www.coursera.org",
+   "levels": [
+    "ug",
+    "pg"
+   ],
+   "langs": [
+    "en"
+   ],
+   "about": {
+    "en": "University courses you can audit for free; certificates cost money, with financial aid available.",
+    "hi": "विश्वविद्यालय कोर्स जिन्हें मुफ़्त में देख सकते हैं; प्रमाणपत्र सशुल्क, आर्थिक सहायता उपलब्ध।",
+    "ur": "یونیورسٹی کورس جو مفت دیکھے جا سکتے ہیں؛ سرٹیفکیٹ فیس والے، مالی امداد دستیاب۔"
+   }
+  }
+ ]
+}

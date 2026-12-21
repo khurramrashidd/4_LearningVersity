@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_signup') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+{% set want = request.form.get('wants') or request.args.get('wants') or 'learner' %}
+<div class="wrap auth">
+  <div class="card auth-card wide">
+    <img src="/static/img/logo.svg" width="56" height="56" alt="">
+    <h1>{{ t('signup_title') }}</h1>
+    <p class="muted">{{ t('signup_sub') }}</p>
+    {% include "_google.html" %}
+    <form method="post" action="/signup">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="field"><span>{{ t('f_iam') }}</span>
+        <div class="tickgrid roles">{% for r in ('learner', 'teacher', 'ngo') %}<label><input type="radio" name="wants" value="{{ r }}" {{ 'checked' if want == r }}><span><b>{{ t('want_' ~ r) }}</b><small>{{ t('want_' ~ r ~ '_d') }}</small></span></label>{% endfor %}</div></div>
+      <div class="grid2">
+        <label class="field">{{ t('f_username') }}<input name="username" required pattern="[a-zA-Z0-9_.]{3,30}" autocomplete="username" autocapitalize="none" value="{{ request.form.get('username', '') }}"><small class="muted">{{ t('username_help') }}</small></label>
+        <label class="field">{{ t('f_password') }}<input type="password" name="password" required minlength="6" autocomplete="new-password"></label>
+        <label class="field">{{ t('f_display_name') }}<input name="display_name" maxlength="60" value="{{ request.form.get('display_name', '') }}"></label>
+        <label class="field">{{ t('city') }}<input name="city" maxlength="60" value="{{ request.form.get('city', '') }}"></label>
+        <label class="field">{{ t('f_school') }}<input name="school" maxlength="100" value="{{ request.form.get('school', '') }}"></label>
+        <label class="field">{{ t('f_class') }}<input name="klass" maxlength="20" value="{{ request.form.get('klass', '') }}" placeholder="10"></label>
+        <label class="field">{{ t('email_opt') }}<input type="email" name="email" maxlength="120" value="{{ request.form.get('email', '') }}"></label>
+      </div>
+      <label class="checkline"><input type="checkbox" name="minor" value="1" {{ 'checked' if request.form.get('minor') }}> <span><b>{{ t('f_minor') }}</b><br><small class="muted">{{ t('f_minor_d') }}</small></span></label>
+      <p class="privacy">{{ icon('shield', 18) }} {{ t('signup_privacy') }}</p>
+      <button class="btn btn-amber btn-block" type="submit">{{ t('nav_signup') }}</button>
+    </form>
+    <p class="center">{{ t('have_account') }} <a href="/login">{{ t('nav_login') }}</a></p>
+  </div>
+</div>
+{% endblock %}

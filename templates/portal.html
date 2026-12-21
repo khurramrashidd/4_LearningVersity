@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import doubt_card, level_select with context %}
+{% block title %}{{ t('nav_doubts') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('portal_title') }}</h1><p>{{ t('portal_sub') }}</p>
+  <a class="btn btn-amber" href="/doubts/ask">{{ icon('plus', 16) }} {{ t('ask_doubt') }}</a></div></section>
+<div class="wrap section">
+  <form class="card filter-bar" method="get">
+    <select name="subject"><option value="">{{ t('all_subjects') }}</option>{% for s in sv.DOUBT_SUBJECTS %}<option value="{{ s }}" {{ 'selected' if subject == s }}>{{ t('dsub_' ~ s) }}</option>{% endfor %}</select>
+    {{ level_select('level', level) }}
+    <select name="show"><option value="">{{ t('show_all') }}</option><option value="answered" {{ 'selected' if show == 'answered' }}>{{ t('show_answered') }}</option><option value="open" {{ 'selected' if show == 'open' }}>{{ t('show_open') }}</option></select>
+    <button class="btn" type="submit">{{ icon('search', 16) }} {{ t('filter') }}</button>
+  </form>
+  <div class="card-grid">{% for d in rows %}{{ doubt_card(d) }}{% else %}<p class="empty">{{ t('no_doubts') }}</p>{% endfor %}</div>
+  <p class="small muted">{{ t('portal_rules') }}</p>
+</div>
+{% endblock %}

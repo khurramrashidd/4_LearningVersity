@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_careers') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('careers_title') }}</h1><p>{{ t('careers_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="card-grid">
+    {% for c in careers %}
+    <article class="card career-card" id="{{ c.slug }}">
+      <p class="eyebrow">{{ t('after_' ~ c.after) }}</p><h3>{{ tr(c.name) }}</h3><p>{{ tr(c.about) }}</p>
+      <div class="chips">{% for n in c.next %}<span class="chip-static">{{ n }}</span>{% endfor %}</div>
+      {% if c.exams %}<p class="small"><b>{{ t('exams_label') }}:</b> {% for e in c.exams %}<a class="inline" href="#exam-{{ e }}">{{ e|upper }}</a>{{ ', ' if not loop.last }}{% endfor %}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+  <h2 class="section" id="exams">{{ icon('calendar', 22) }} {{ t('exam_calendar') }}</h2>
+  <p class="flash flash-info small">{{ tr(note) }}</p>
+  <div class="table-wrap"><table class="exam-table"><thead><tr><th>{{ t('exam') }}</th><th>{{ t('exam_for') }}</th><th>{{ t('exam_when') }}</th><th></th></tr></thead><tbody>
+  {% for e in exams %}<tr id="exam-{{ e.slug }}"><td><b>{{ tr(e.name) }}</b></td><td>{{ tr(e['for']) }}</td><td>{{ tr(e.when) }}</td><td><a class="btn btn-small btn-ghost" href="{{ e.url }}" target="_blank" rel="noopener">{{ t('official') }}</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="card section cta-band"><div><h2>{{ t('careers_help_t') }}</h2><p>{{ t('careers_help_d') }}</p></div>
+    <div class="row"><a class="btn" href="/doubts/ask?subject=careers">{{ icon('chat', 16) }} {{ t('ask_doubt') }}</a><a class="btn btn-ghost" href="/scholarships">{{ icon('award', 16) }} {{ t('nav_scholarships') }}</a></div></div>
+</div>
+{% endblock %}

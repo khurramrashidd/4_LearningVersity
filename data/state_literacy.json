@@ -1,0 +1,185 @@
+{
+ "source": "Census of India 2001 and 2011, Office of the Registrar General of India (Economic Survey 2017-18, Table 9.4)",
+ "india": {
+  "2001": 64.8,
+  "2011": 73.0
+ },
+ "note": "Census 2011 areas: Telangana was part of Andhra Pradesh; Ladakh part of Jammu & Kashmir.",
+ "states": [
+  {
+   "name": "Andhra Pradesh",
+   "2001": 60.5,
+   "2011": 67.0
+  },
+  {
+   "name": "Arunachal Pradesh",
+   "2001": 54.3,
+   "2011": 65.4
+  },
+  {
+   "name": "Assam",
+   "2001": 63.3,
+   "2011": 72.2
+  },
+  {
+   "name": "Bihar",
+   "2001": 47.0,
+   "2011": 61.8
+  },
+  {
+   "name": "Chhattisgarh",
+   "2001": 64.7,
+   "2011": 70.3
+  },
+  {
+   "name": "Gujarat",
+   "2001": 69.1,
+   "2011": 78.0
+  },
+  {
+   "name": "Haryana",
+   "2001": 67.9,
+   "2011": 75.6
+  },
+  {
+   "name": "Himachal Pradesh",
+   "2001": 76.5,
+   "2011": 82.8
+  },
+  {
+   "name": "Jammu & Kashmir",
+   "2001": 55.5,
+   "2011": 67.2
+  },
+  {
+   "name": "Jharkhand",
+   "2001": 53.6,
+   "2011": 66.4
+  },
+  {
+   "name": "Karnataka",
+   "2001": 66.6,
+   "2011": 75.4
+  },
+  {
+   "name": "Kerala",
+   "2001": 90.9,
+   "2011": 94.0
+  },
+  {
+   "name": "Madhya Pradesh",
+   "2001": 63.7,
+   "2011": 69.3
+  },
+  {
+   "name": "Maharashtra",
+   "2001": 76.9,
+   "2011": 82.3
+  },
+  {
+   "name": "Manipur",
+   "2001": 70.5,
+   "2011": 76.9
+  },
+  {
+   "name": "Meghalaya",
+   "2001": 62.6,
+   "2011": 74.4
+  },
+  {
+   "name": "Mizoram",
+   "2001": 88.8,
+   "2011": 91.3
+  },
+  {
+   "name": "Nagaland",
+   "2001": 66.6,
+   "2011": 79.6
+  },
+  {
+   "name": "Odisha",
+   "2001": 63.1,
+   "2011": 72.9
+  },
+  {
+   "name": "Punjab",
+   "2001": 69.7,
+   "2011": 75.8
+  },
+  {
+   "name": "Rajasthan",
+   "2001": 60.4,
+   "2011": 66.1
+  },
+  {
+   "name": "Sikkim",
+   "2001": 68.8,
+   "2011": 81.4
+  },
+  {
+   "name": "Tamil Nadu",
+   "2001": 73.5,
+   "2011": 80.1
+  },
+  {
+   "name": "Tripura",
+   "2001": 73.2,
+   "2011": 87.2
+  },
+  {
+   "name": "Uttar Pradesh",
+   "2001": 56.3,
+   "2011": 67.7
+  },
+  {
+   "name": "Uttarakhand",
+   "2001": 71.6,
+   "2011": 78.8
+  },
+  {
+   "name": "West Bengal",
+   "2001": 68.6,
+   "2011": 76.3
+  },
+  {
+   "name": "Andaman & Nicobar Islands",
+   "2001": 81.3,
+   "2011": 86.6
+  },
+  {
+   "name": "Chandigarh",
+   "2001": 81.9,
+   "2011": 86.0
+  },
+  {
+   "name": "Dadra & Nagar Haveli",
+   "2001": 57.6,
+   "2011": 76.2
+  },
+  {
+   "name": "Daman & Diu",
+   "2001": 78.2,
+   "2011": 87.1
+  },
+  {
+   "name": "Delhi",
+   "2001": 81.7,
+   "2011": 86.2
+  },
+  {
+   "name": "Goa",
+   "2001": 82.0,
+   "2011": 88.7
+  },
+  {
+   "name": "Lakshadweep",
+   "2001": 86.7,
+   "2011": 91.8
+  },
+  {
+   "name": "Puducherry",
+   "2001": 81.2,
+   "2011": 85.8
+  }
+ ]
+}

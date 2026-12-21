@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select with context %}
+{% block title %}{{ t('nav_ai_practice') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_ai_practice') }}</h1><p>{{ t('ai_practice_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card post-form" data-ai-practice>
+    <label class="field">{{ t('ai_topic') }}<input name="topic" maxlength="120" required placeholder="{{ t('ai_topic_ph') }}"></label>
+    <div class="grid2"><label class="field">{{ t('choose_level') }}{{ level_select('level', 'm', False) }}</label>
+    <label class="field">{{ t('how_many') }}<select name="n">{% for n in (5, 8, 10) %}<option>{{ n }}</option>{% endfor %}</select></label></div>
+    <button class="btn btn-amber" type="submit">{{ icon('sparkle', 18) }} {{ t('ai_make') }}</button>
+    <p class="small muted">{{ t('ai_practice_note') }}</p>
+  </form>
+  <div data-ai-out class="section"></div>
+</div>
+{% endblock %}

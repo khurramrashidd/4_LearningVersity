@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, helpline_box with context %}
+{% block title %}{{ t('nav_ai_tutor') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_ai_tutor') }}</h1><p>{{ t('tutor_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card post-form" data-tutor-form>
+    <div class="mode-row" role="radiogroup" aria-label="{{ t('tutor_mode') }}">
+      {% for m in ('explain', 'hint', 'check') %}<label class="mode-pill"><input type="radio" name="mode" value="{{ m }}" {{ 'checked' if m == 'explain' }}><span><b>{{ t('tmode_' ~ m) }}</b><small>{{ t('tmode_' ~ m ~ '_d') }}</small></span></label>{% endfor %}
+    </div>
+    <label class="field">{{ t('tutor_q') }}<textarea name="question" rows="4" maxlength="900" required placeholder="{{ t('tutor_q_ph') }}"></textarea></label>
+    <label class="field">{{ t('choose_level') }}{{ level_select('level', 'm', False) }}</label>
+    <div class="row"><button class="btn btn-amber" type="submit">{{ icon('bulb', 18) }} {{ t('tutor_ask') }}</button><button class="btn btn-ghost" type="button" data-speak-out hidden>{{ icon('speaker', 16) }} {{ t('listen_btn') }}</button></div>
+    <p class="small muted">{{ t('tutor_note') }}</p>
+  </form>
+  <div class="card tutor-out" data-tutor-out hidden></div>
+  <div data-tutor-crisis hidden>{{ helpline_box() }}</div>
+  <p class="small muted">{{ t('tutor_more') }} <a href="/portal">{{ t('nav_doubts') }}</a> · <a href="/tutors">{{ t('nav_tutors') }}</a></p>
+</div>
+{% endblock %}

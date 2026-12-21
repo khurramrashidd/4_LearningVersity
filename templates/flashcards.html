@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_device.html" import device_note with context %}
+{% block title %}{{ t('nav_flashcards') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_flashcards') }}</h1><p>{{ t('fc_sub') }}</p></div></section>
+<div class="wrap section">
+  {{ device_note() }}
+  <div class="fc-layout">
+    <aside>
+      <div class="card">
+        <h2>{{ t('fc_decks') }}</h2>
+        <ul class="deck-list" data-deck-list></ul>
+        <form class="row small" data-deck-form><input name="name" maxlength="50" required placeholder="{{ t('fc_new_deck') }}"><button class="btn btn-small" type="submit">{{ icon('plus', 14) }}</button></form>
+      </div>
+    </aside>
+    <section>
+      <div class="card fc-stage" data-fc-stage>
+        <p class="muted small" data-fc-info></p>
+        <button class="flashcard" type="button" data-fc-card aria-live="polite"><span data-fc-front></span><span data-fc-back hidden></span></button>
+        <p class="small muted center">{{ t('fc_tap') }}</p>
+        <div class="row center-row" data-fc-grade hidden>
+          <button class="btn btn-ghost" type="button" data-fc-again>{{ icon('x', 16) }} {{ t('fc_again') }}</button>
+          <button class="btn" type="button" data-fc-good>{{ icon('check', 16) }} {{ t('fc_good') }}</button>
+        </div>
+        <p class="empty" data-fc-done hidden>{{ icon('star', 18) }} {{ t('fc_all_done') }}</p>
+      </div>
+      <div class="card section" data-fc-edit hidden>
+        <h2>{{ t('fc_add_cards') }}</h2>
+        <form class="grid2" data-card-form><input name="f" maxlength="120" required placeholder="{{ t('fc_front') }}"><input name="b" maxlength="200" required placeholder="{{ t('fc_back') }}"><button class="btn" type="submit">{{ icon('plus', 16) }} {{ t('fc_add') }}</button></form>
+        <ul class="rows small" data-card-list></ul>
+        <button class="btn btn-ghost btn-small" type="button" data-deck-delete>{{ t('fc_delete_deck') }}</button>
+      </div>
+    </section>
+  </div>
+</div>
+<script type="application/json" id="fc-decks">{{ decks|tojson }}</script>
+<script type="application/json" id="fc-text">{{ {"due": t('fc_due'), "cards": t('fc_cards'), "builtin": t('fc_builtin'), "mine": t('fc_mine'), "lang": lang} |tojson }}</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, subject_select, question_card, share with context %}
+{% block title %}{{ t('nav_daily') if mode == 'daily' else t('nav_mock') if mode == 'mock' else t('nav_practice') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap">
+  <h1>{% if mode == 'daily' %}{{ t('daily_title') }}{% elif mode == 'mock' %}{{ t('mock_result_t') }}{% else %}{{ t('practice_title') }}{% endif %}</h1>
+  <p>{% if level %}{{ t(LEVEL_KEYS[level]) }}{% else %}{{ t('any_level') }}{% endif %} · {{ t('subj_' ~ subject) if subject else t('all_subjects') }}{% if mode == 'daily' %} · {{ day_of(day) }}{% endif %}</p>
+</div></section>
+<div class="wrap section narrow">
+  {% if mode == 'practice' and not result %}
+  <form class="card filter-bar" method="get" action="/practice">
+    {{ level_select('level', level) }}{{ subject_select('subject', subject) }}
+    <select name="n">{% for n in (5, 10, 20, 30) %}<option value="{{ n }}" {{ 'selected' if n == 10 }}>{{ t('n_questions', n=n) }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">{{ icon('search', 16) }} {{ t('new_set') }}</button>
+  </form>
+  {% elif mode == 'daily' and not result %}
+  <form class="card filter-bar" method="get" action="/daily"><span>{{ t('daily_choose') }}</span>{{ level_select('level', level) }}<button class="btn btn-small" type="submit">{{ t('go') }}</button></form>
+  {% endif %}
+
+  {% if result %}
+  <div class="card score-card" data-result data-mode="{{ mode }}" data-score="{{ result.score }}" data-total="{{ result.total }}" data-day="{{ day or '' }}">
+    <p class="score-big">{{ result.score }} / {{ result.total }}</p>
+    <p class="score-pct">{{ result.percent }}%</p>
+    <p>{{ t('score_great') if result.percent >= 80 else t('score_good') if result.percent >= 60 else t('score_keep') }}</p>
+    {% if mode == 'mock' %}
+      {% if late %}<p class="flash flash-info">{{ t('mock_late') }}</p>{% endif %}
+      {% if cert %}<p class="flash flash-success">{{ icon('award', 18) }} {{ t('cert_earned') }}</p>
+        <div class="row"><a class="btn" href="/cert/{{ cert.code }}.pdf" target="_blank">{{ icon('download', 16) }} {{ t('cert_download') }}</a><a class="btn btn-ghost" href="/verify/{{ cert.code }}">{{ t('cert_check_link') }}</a></div>
+      {% elif not user and result.percent >= quiz.PASS_PERCENT %}<p class="muted">{{ t('cert_login') }} <a href="/login?next=/mock">{{ t('nav_login') }}</a></p>{% endif %}
+    {% endif %}
+    {% if mode == 'daily' %}<p class="streak-line" data-streak-line></p>{% endif %}
+    <div class="row center-row">
+      {% if mode == 'practice' %}<a class="btn" href="/practice?level={{ level }}&subject={{ subject }}">{{ icon('play', 16) }} {{ t('new_set') }}</a>{% endif %}
+      <a class="btn btn-ghost" href="/quizzes">{{ t('back_hub') }}</a>
+      <button class="btn btn-ghost" type="button" data-save-score>{{ icon('bookmark', 16) }} {{ t('save_score') }}</button>
+    </div>
+    {{ share(APP_URL ~ '/daily', t('share_daily', s=result.score, n=result.total)) if mode == 'daily' }}
+  </div>
+  {% endif %}
+
+  {% if rows %}
+  <form method="post" class="quiz-form" data-quiz-form data-instant="{{ '1' if mode == 'practice' and not result else '' }}" data-lang="{{ lang }}">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="seed" value="{{ seed }}">
+    <input type="hidden" name="level" value="{{ level }}"><input type="hidden" name="subject" value="{{ subject }}">
+    {% for r in rows %}{{ question_card(r, loop.index, result) }}{% endfor %}
+    {% if not result %}<button class="btn btn-block btn-amber" type="submit">{{ icon('check', 18) }} {{ t('check_all') }}</button>{% endif %}
+  </form>
+  {% else %}
+  <p class="empty">{{ t('no_questions') }}</p>
+  {% endif %}
+  {% if mode == 'practice' and not result %}<p class="small muted center">{{ t('bank_note', n=available) }}</p>{% endif %}
+</div>
+{% endblock %}

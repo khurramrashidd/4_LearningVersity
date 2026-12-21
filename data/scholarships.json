@@ -1,0 +1,634 @@
+{
+ "checked": "21 December 2026",
+ "items": [
+  {
+   "slug": "nmmss",
+   "name": {
+    "en": "National Means-cum-Merit Scholarship (NMMSS)",
+    "hi": "राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति (NMMSS)",
+    "ur": "نیشنل مینز کم میرٹ اسکالرشپ (NMMSS)"
+   },
+   "by": "Ministry of Education",
+   "levels": [
+    "school"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": 3.5,
+   "amount": {
+    "en": "₹12,000 a year (₹1,000 a month) from Class 9 to Class 12",
+    "hi": "कक्षा 9 से 12 तक ₹12,000 प्रति वर्ष (₹1,000 प्रति माह)",
+    "ur": "جماعت 9 سے 12 تک ₹12,000 سالانہ (₹1,000 ماہانہ)"
+   },
+   "who": {
+    "en": "Class 8 students in government, government-aided or local-body schools with at least 55% in Class 7 (50% for SC/ST), who pass their state's NMMS exam.",
+    "hi": "सरकारी, सरकारी सहायता प्राप्त या स्थानीय निकाय स्कूलों के कक्षा 8 के छात्र, जिनके कक्षा 7 में कम से कम 55% (SC/ST के लिए 50%) अंक हों और जो राज्य की NMMS परीक्षा पास करें।",
+    "ur": "سرکاری، سرکاری امداد یافتہ یا مقامی ادارے کے اسکولوں کے جماعت 8 کے طلبہ، جن کے جماعت 7 میں کم از کم 55% (SC/ST کے لیے 50%) نمبر ہوں اور جو ریاست کا NMMS امتحان پاس کریں۔"
+   },
+   "window": {
+    "en": "State exam around November–December; apply on NSP after selection",
+    "hi": "राज्य परीक्षा लगभग नवंबर–दिसंबर में; चयन के बाद NSP पर आवेदन",
+    "ur": "ریاستی امتحان تقریباً نومبر تا دسمبر؛ انتخاب کے بعد NSP پر درخواست"
+   },
+   "status": {
+    "en": "2026-27: the NSP deadline was extended to 15 November 2026.",
+    "hi": "2026-27: NSP की अंतिम तिथि 15 नवंबर 2026 तक बढ़ाई गई थी।",
+    "ur": "2026-27: NSP کی آخری تاریخ 15 نومبر 2026 تک بڑھائی گئی تھی۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://dsel.education.gov.in/scheme/nmmss"
+  },
+  {
+   "slug": "pm-usp-csss",
+   "name": {
+    "en": "PM-USP Central Sector Scholarship for College and University Students",
+    "hi": "पीएम-यूएसपी केंद्रीय क्षेत्र छात्रवृत्ति (कॉलेज व विश्वविद्यालय छात्र)",
+    "ur": "پی ایم-یو ایس پی سینٹرل سیکٹر اسکالرشپ (کالج و یونیورسٹی طلبہ)"
+   },
+   "by": "Department of Higher Education",
+   "levels": [
+    "ug",
+    "pg"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": 4.5,
+   "amount": {
+    "en": "₹12,000 a year for the first 3 years of a degree; ₹20,000 a year at PG (and in the 4th/5th year of professional courses)",
+    "hi": "डिग्री के पहले 3 साल ₹12,000 प्रति वर्ष; स्नातकोत्तर (और पेशेवर कोर्स के चौथे/पाँचवें साल) में ₹20,000 प्रति वर्ष",
+    "ur": "ڈگری کے پہلے 3 سال ₹12,000 سالانہ؛ پوسٹ گریجویشن (اور پیشہ ورانہ کورس کے چوتھے/پانچویں سال) میں ₹20,000 سالانہ"
+   },
+   "who": {
+    "en": "Students above the 80th percentile of their Class 12 board, in a regular degree course, not getting another scholarship; 50% of awards are for girls.",
+    "hi": "कक्षा 12 बोर्ड में 80वें पर्सेंटाइल से ऊपर, नियमित डिग्री कोर्स में पढ़ रहे और कोई दूसरी छात्रवृत्ति न पाने वाले छात्र; 50% छात्रवृत्तियाँ लड़कियों के लिए।",
+    "ur": "جماعت 12 بورڈ میں 80ویں پرسنٹائل سے اوپر، باقاعدہ ڈگری کورس میں پڑھنے والے اور کوئی دوسری اسکالرشپ نہ پانے والے طلبہ؛ 50% وظائف لڑکیوں کے لیے۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "The 2026-27 window has closed. NSP usually reopens in June.",
+    "hi": "2026-27 की आवेदन अवधि बंद हो चुकी है। NSP आमतौर पर जून में फिर खुलता है।",
+    "ur": "2026-27 کی درخواست کی مدت بند ہو چکی ہے۔ NSP عام طور پر جون میں دوبارہ کھلتا ہے۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://www.myscheme.gov.in/schemes/csss-cus"
+  },
+  {
+   "slug": "aicte-pragati",
+   "name": {
+    "en": "AICTE Pragati Scholarship for Girls",
+    "hi": "एआईसीटीई प्रगति छात्रवृत्ति (लड़कियों के लिए)",
+    "ur": "اے آئی سی ٹی ای پرگتی اسکالرشپ (لڑکیوں کے لیے)"
+   },
+   "by": "AICTE",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "girls"
+   ],
+   "income": 8,
+   "amount": {
+    "en": "₹50,000 a year for the course",
+    "hi": "कोर्स के दौरान ₹50,000 प्रति वर्ष",
+    "ur": "کورس کے دوران ₹50,000 سالانہ"
+   },
+   "who": {
+    "en": "Girls in the 1st year (or 2nd year by lateral entry) of an AICTE-approved technical degree or diploma; up to 2 girls per family.",
+    "hi": "एआईसीटीई-मान्य तकनीकी डिग्री या डिप्लोमा के पहले वर्ष (या लेटरल एंट्री से दूसरे वर्ष) की लड़कियाँ; एक परिवार से अधिकतम 2 लड़कियाँ।",
+    "ur": "اے آئی سی ٹی ای سے منظور شدہ تکنیکی ڈگری یا ڈپلومہ کے پہلے سال (یا لیٹرل انٹری سے دوسرے سال) کی لڑکیاں؛ ایک خاندان سے زیادہ سے زیادہ 2 لڑکیاں۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "2026-27: the student deadline was 31 October 2026.",
+    "hi": "2026-27: छात्र आवेदन की अंतिम तिथि 31 अक्टूबर 2026 थी।",
+    "ur": "2026-27: طلبہ کی درخواست کی آخری تاریخ 31 اکتوبر 2026 تھی۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://www.aicte.gov.in"
+  },
+  {
+   "slug": "aicte-saksham",
+   "name": {
+    "en": "AICTE Saksham Scholarship (students with disabilities)",
+    "hi": "एआईसीटीई सक्षम छात्रवृत्ति (दिव्यांग छात्र)",
+    "ur": "اے آئی سی ٹی ای سکشم اسکالرشپ (معذور طلبہ)"
+   },
+   "by": "AICTE",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "disability"
+   ],
+   "income": null,
+   "amount": {
+    "en": "₹50,000 a year",
+    "hi": "₹50,000 प्रति वर्ष",
+    "ur": "₹50,000 سالانہ"
+   },
+   "who": {
+    "en": "Students with at least 40% disability in an AICTE-approved technical degree or diploma.",
+    "hi": "कम से कम 40% दिव्यांगता वाले छात्र जो एआईसीटीई-मान्य तकनीकी डिग्री या डिप्लोमा में हों।",
+    "ur": "کم از کم 40% معذوری والے طلبہ جو اے آئی سی ٹی ای سے منظور شدہ تکنیکی ڈگری یا ڈپلومہ میں ہوں۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "2026-27: the student deadline was 31 October 2026.",
+    "hi": "2026-27: छात्र आवेदन की अंतिम तिथि 31 अक्टूबर 2026 थी।",
+    "ur": "2026-27: طلبہ کی درخواست کی آخری تاریخ 31 اکتوبر 2026 تھی۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://www.aicte.gov.in"
+  },
+  {
+   "slug": "aicte-swanath",
+   "name": {
+    "en": "AICTE Swanath Scholarship",
+    "hi": "एआईसीटीई स्वनाथ छात्रवृत्ति",
+    "ur": "اے آئی سی ٹی ای سواناتھ اسکالرشپ"
+   },
+   "by": "AICTE",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "orphan"
+   ],
+   "income": 8,
+   "amount": {
+    "en": "₹50,000 a year",
+    "hi": "₹50,000 प्रति वर्ष",
+    "ur": "₹50,000 سالانہ"
+   },
+   "who": {
+    "en": "Orphans, students who lost a parent to COVID-19, and wards of armed forces or central police personnel martyred in action, in AICTE-approved technical courses.",
+    "hi": "अनाथ छात्र, कोविड-19 में माता-पिता खोने वाले छात्र और शहीद सैन्य या केंद्रीय पुलिस कर्मियों के आश्रित, जो एआईसीटीई-मान्य तकनीकी कोर्स में हों।",
+    "ur": "یتیم طلبہ، کووِڈ-19 میں والدین کھونے والے طلبہ اور شہید فوجی یا مرکزی پولیس اہلکاروں کے زیرِ کفالت، جو اے آئی سی ٹی ای سے منظور شدہ تکنیکی کورس میں ہوں۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "2026-27: the student deadline was 31 October 2026.",
+    "hi": "2026-27: छात्र आवेदन की अंतिम तिथि 31 अक्टूबर 2026 थी।",
+    "ur": "2026-27: طلبہ کی درخواست کی آخری تاریخ 31 اکتوبر 2026 تھی۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://www.myscheme.gov.in/schemes/aicte-ssss"
+  },
+  {
+   "slug": "ishan-uday",
+   "name": {
+    "en": "Ishan Uday Special Scholarship (North-Eastern Region)",
+    "hi": "ईशान उदय विशेष छात्रवृत्ति (पूर्वोत्तर क्षेत्र)",
+    "ur": "ایشان اُدے خصوصی اسکالرشپ (شمال مشرقی خطہ)"
+   },
+   "by": "UGC",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "ner"
+   ],
+   "income": 4.5,
+   "amount": {
+    "en": "₹5,400 a month for general degrees; ₹7,800 a month for technical, medical and professional courses",
+    "hi": "सामान्य डिग्री के लिए ₹5,400 प्रति माह; तकनीकी, चिकित्सा और पेशेवर कोर्स के लिए ₹7,800 प्रति माह",
+    "ur": "عام ڈگری کے لیے ₹5,400 ماہانہ؛ تکنیکی، طبی اور پیشہ ورانہ کورس کے لیے ₹7,800 ماہانہ"
+   },
+   "who": {
+    "en": "Students domiciled in the North-Eastern Region who passed Class 12 the year before and joined the first year of a degree (not a diploma). 10,000 awards a year.",
+    "hi": "पूर्वोत्तर क्षेत्र के निवासी छात्र जिन्होंने पिछले साल कक्षा 12 पास की और डिग्री (डिप्लोमा नहीं) के पहले वर्ष में प्रवेश लिया। हर साल 10,000 छात्रवृत्तियाँ।",
+    "ur": "شمال مشرقی خطے کے مقامی طلبہ جنہوں نے پچھلے سال جماعت 12 پاس کی اور ڈگری (ڈپلومہ نہیں) کے پہلے سال میں داخلہ لیا۔ ہر سال 10,000 وظائف۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "The 2026-27 window has closed. NSP usually reopens in June.",
+    "hi": "2026-27 की आवेदन अवधि बंद हो चुकी है। NSP आमतौर पर जून में फिर खुलता है।",
+    "ur": "2026-27 کی درخواست کی مدت بند ہو چکی ہے۔ NSP عام طور پر جون میں دوبارہ کھلتا ہے۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://www.ugc.gov.in"
+  },
+  {
+   "slug": "inspire-she",
+   "name": {
+    "en": "INSPIRE Scholarship for Higher Education (SHE)",
+    "hi": "इंस्पायर उच्च शिक्षा छात्रवृत्ति (SHE)",
+    "ur": "انسپائر اسکالرشپ برائے اعلیٰ تعلیم (SHE)"
+   },
+   "by": "Department of Science and Technology",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "₹80,000 a year (₹60,000 scholarship + ₹20,000 mentorship grant) for up to 5 years",
+    "hi": "5 साल तक ₹80,000 प्रति वर्ष (₹60,000 छात्रवृत्ति + ₹20,000 मेंटरशिप अनुदान)",
+    "ur": "5 سال تک ₹80,000 سالانہ (₹60,000 وظیفہ + ₹20,000 رہنمائی گرانٹ)"
+   },
+   "who": {
+    "en": "Top 1% of your Class 12 board (or eligible JEE/NEET ranks) studying natural and basic sciences: B.Sc., B.S. or integrated M.Sc./M.S.",
+    "hi": "अपने कक्षा 12 बोर्ड के शीर्ष 1% (या योग्य JEE/NEET रैंक) छात्र जो प्राकृतिक और बुनियादी विज्ञान पढ़ें: B.Sc., B.S. या इंटीग्रेटेड M.Sc./M.S.।",
+    "ur": "اپنے جماعت 12 بورڈ کے سرفہرست 1% (یا اہل JEE/NEET رینک) طلبہ جو قدرتی اور بنیادی سائنس پڑھیں: B.Sc.، B.S. یا انٹیگریٹڈ M.Sc./M.S.۔"
+   },
+   "window": {
+    "en": "Online at online-inspire.gov.in, once a year",
+    "hi": "online-inspire.gov.in पर ऑनलाइन, साल में एक बार",
+    "ur": "online-inspire.gov.in پر آن لائن، سال میں ایک بار"
+   },
+   "status": {
+    "en": "The 2026 call closed on 7 December 2026.",
+    "hi": "2026 का आवेदन 7 दिसंबर 2026 को बंद हुआ।",
+    "ur": "2026 کی درخواستیں 7 دسمبر 2026 کو بند ہوئیں۔"
+   },
+   "apply": "https://online-inspire.gov.in",
+   "info": "https://online-inspire.gov.in"
+  },
+  {
+   "slug": "pm-yasasvi",
+   "name": {
+    "en": "PM-YASASVI Scholarships (OBC, EBC, DNT)",
+    "hi": "पीएम-यशस्वी छात्रवृत्तियाँ (OBC, EBC, DNT)",
+    "ur": "پی ایم-یشسوی اسکالرشپس (OBC، EBC، DNT)"
+   },
+   "by": "Ministry of Social Justice and Empowerment",
+   "levels": [
+    "school",
+    "ug"
+   ],
+   "groups": [
+    "obc"
+   ],
+   "income": 2.5,
+   "amount": {
+    "en": "Pre-matric: ₹4,000 a year (Class 9–10). Post-matric: fees and an allowance. Top Class School: up to ₹1.25 lakh a year.",
+    "hi": "प्री-मैट्रिक: ₹4,000 प्रति वर्ष (कक्षा 9–10)। पोस्ट-मैट्रिक: फ़ीस और भत्ता। टॉप क्लास स्कूल: ₹1.25 लाख प्रति वर्ष तक।",
+    "ur": "پری میٹرک: ₹4,000 سالانہ (جماعت 9–10)۔ پوسٹ میٹرک: فیس اور الاؤنس۔ ٹاپ کلاس اسکول: ₹1.25 لاکھ سالانہ تک۔"
+   },
+   "who": {
+    "en": "OBC, EBC and DNT students with family income up to ₹2.5 lakh a year.",
+    "hi": "OBC, EBC और DNT छात्र जिनकी पारिवारिक आय ₹2.5 लाख प्रति वर्ष तक हो।",
+    "ur": "OBC، EBC اور DNT طلبہ جن کی خاندانی آمدنی ₹2.5 لاکھ سالانہ تک ہو۔"
+   },
+   "window": {
+    "en": "National Scholarship Portal, usually June to October",
+    "hi": "राष्ट्रीय छात्रवृत्ति पोर्टल, आमतौर पर जून से अक्टूबर",
+    "ur": "نیشنل اسکالرشپ پورٹل، عام طور پر جون سے اکتوبر"
+   },
+   "status": {
+    "en": "The 2026-27 window has closed. NSP usually reopens in June.",
+    "hi": "2026-27 की आवेदन अवधि बंद हो चुकी है। NSP आमतौर पर जून में फिर खुलता है।",
+    "ur": "2026-27 کی درخواست کی مدت بند ہو چکی ہے۔ NSP عام طور پر جون میں دوبارہ کھلتا ہے۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://socialjustice.gov.in"
+  },
+  {
+   "slug": "pms-sc",
+   "name": {
+    "en": "Post Matric Scholarship for SC Students",
+    "hi": "अनुसूचित जाति छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति",
+    "ur": "درج فہرست ذات کے طلبہ کے لیے پوسٹ میٹرک اسکالرشپ"
+   },
+   "by": "Ministry of Social Justice and Empowerment (through states)",
+   "levels": [
+    "school",
+    "ug",
+    "pg"
+   ],
+   "groups": [
+    "sc"
+   ],
+   "income": 2.5,
+   "amount": {
+    "en": "Course fees plus a yearly allowance, paid through your state",
+    "hi": "कोर्स फ़ीस और वार्षिक भत्ता, आपके राज्य के माध्यम से",
+    "ur": "کورس فیس اور سالانہ الاؤنس، آپ کی ریاست کے ذریعے"
+   },
+   "who": {
+    "en": "SC students from Class 11 onwards with family income up to ₹2.5 lakh a year.",
+    "hi": "कक्षा 11 से आगे के अनुसूचित जाति के छात्र जिनकी पारिवारिक आय ₹2.5 लाख प्रति वर्ष तक हो।",
+    "ur": "جماعت 11 سے آگے کے درج فہرست ذات کے طلبہ جن کی خاندانی آمدنی ₹2.5 لاکھ سالانہ تک ہو۔"
+   },
+   "window": {
+    "en": "Your state's scholarship portal or NSP, usually June to November",
+    "hi": "आपके राज्य का छात्रवृत्ति पोर्टल या NSP, आमतौर पर जून से नवंबर",
+    "ur": "آپ کی ریاست کا اسکالرشپ پورٹل یا NSP، عام طور پر جون سے نومبر"
+   },
+   "status": {
+    "en": "The 2026-27 window has closed. NSP usually reopens in June.",
+    "hi": "2026-27 की आवेदन अवधि बंद हो चुकी है। NSP आमतौर पर जून में फिर खुलता है।",
+    "ur": "2026-27 کی درخواست کی مدت بند ہو چکی ہے۔ NSP عام طور پر جون میں دوبارہ کھلتا ہے۔"
+   },
+   "apply": "https://scholarships.gov.in",
+   "info": "https://socialjustice.gov.in"
+  },
+  {
+   "slug": "reliance-ug",
+   "name": {
+    "en": "Reliance Foundation Undergraduate Scholarships",
+    "hi": "रिलायंस फ़ाउंडेशन स्नातक छात्रवृत्तियाँ",
+    "ur": "ریلائنس فاؤنڈیشن انڈرگریجویٹ اسکالرشپس"
+   },
+   "by": "Reliance Foundation",
+   "levels": [
+    "ug"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": 15,
+   "amount": {
+    "en": "Up to ₹2 lakh over the degree, plus mentoring",
+    "hi": "डिग्री के दौरान ₹2 लाख तक, साथ में मार्गदर्शन",
+    "ur": "ڈگری کے دوران ₹2 لاکھ تک، ساتھ میں رہنمائی"
+   },
+   "who": {
+    "en": "First-year, regular full-time undergraduates in any stream with at least 60% in Class 12 and household income below ₹15 lakh (preference below ₹2.5 lakh); online aptitude test.",
+    "hi": "किसी भी स्ट्रीम के पहले वर्ष के नियमित पूर्णकालिक स्नातक छात्र, कक्षा 12 में कम से कम 60%, पारिवारिक आय ₹15 लाख से कम (₹2.5 लाख से कम को प्राथमिकता); ऑनलाइन योग्यता परीक्षा।",
+    "ur": "کسی بھی اسٹریم کے پہلے سال کے باقاعدہ کل وقتی انڈرگریجویٹ طلبہ، جماعت 12 میں کم از کم 60%، خاندانی آمدنی ₹15 لاکھ سے کم (₹2.5 لاکھ سے کم کو ترجیح)؛ آن لائن اہلیتی ٹیسٹ۔"
+   },
+   "window": {
+    "en": "Usually opens in August",
+    "hi": "आमतौर पर अगस्त में खुलती है",
+    "ur": "عام طور پر اگست میں کھلتی ہے"
+   },
+   "status": {
+    "en": "2026-27 closed on 5 October 2026.",
+    "hi": "2026-27 के आवेदन 5 अक्टूबर 2026 को बंद हुए।",
+    "ur": "2026-27 کی درخواستیں 5 اکتوبر 2026 کو بند ہوئیں۔"
+   },
+   "apply": "https://scholarships.reliancefoundation.org",
+   "info": "https://scholarships.reliancefoundation.org"
+  },
+  {
+   "slug": "chevening",
+   "name": {
+    "en": "Chevening Scholarships (UK)",
+    "hi": "शेवनिंग छात्रवृत्ति (ब्रिटेन)",
+    "ur": "شیوننگ اسکالرشپ (برطانیہ)"
+   },
+   "by": "UK Government (FCDO)",
+   "levels": [
+    "abroad",
+    "pg"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "Fully funded one-year master's in the UK: fees, living allowance and travel",
+    "hi": "ब्रिटेन में एक वर्षीय मास्टर्स पूरी तरह मुफ़्त: फ़ीस, रहने का भत्ता और यात्रा",
+    "ur": "برطانیہ میں ایک سالہ ماسٹرز مکمل طور پر مفت: فیس، رہائشی الاؤنس اور سفر"
+   },
+   "who": {
+    "en": "Indian citizens with a degree and at least 2 years of work experience who agree to return to India for 2 years.",
+    "hi": "डिग्री और कम से कम 2 साल के कार्य अनुभव वाले भारतीय नागरिक जो 2 साल के लिए भारत लौटने को तैयार हों।",
+    "ur": "ڈگری اور کم از کم 2 سال کے کام کے تجربے والے بھارتی شہری جو 2 سال کے لیے بھارت واپس آنے پر راضی ہوں۔"
+   },
+   "window": {
+    "en": "Opens in August, closes in early October",
+    "hi": "अगस्त में खुलती है, अक्टूबर की शुरुआत में बंद",
+    "ur": "اگست میں کھلتی ہے، اکتوبر کے شروع میں بند"
+   },
+   "status": {
+    "en": "2027-28 closed on 6 October 2026.",
+    "hi": "2027-28 के आवेदन 6 अक्टूबर 2026 को बंद हुए।",
+    "ur": "2027-28 کی درخواستیں 6 اکتوبر 2026 کو بند ہوئیں۔"
+   },
+   "apply": "https://www.chevening.org/scholarship/india/",
+   "info": "https://www.chevening.org/scholarship/india/"
+  },
+  {
+   "slug": "fulbright-nehru",
+   "name": {
+    "en": "Fulbright-Nehru Master's Fellowships (USA)",
+    "hi": "फ़ुलब्राइट-नेहरू मास्टर्स फ़ेलोशिप (अमेरिका)",
+    "ur": "فل برائٹ نہرو ماسٹرز فیلوشپ (امریکہ)"
+   },
+   "by": "USIEF",
+   "levels": [
+    "abroad",
+    "pg"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "Tuition, living costs and travel for a US master's, up to 2 years",
+    "hi": "अमेरिका में मास्टर्स के लिए फ़ीस, रहने का ख़र्च और यात्रा, 2 साल तक",
+    "ur": "امریکہ میں ماسٹرز کے لیے فیس، رہائشی خرچ اور سفر، 2 سال تک"
+   },
+   "who": {
+    "en": "Indian citizens with the equivalent of a US bachelor's degree and at least 3 years of work experience, in the listed fields.",
+    "hi": "अमेरिकी स्नातक के बराबर डिग्री और कम से कम 3 साल के कार्य अनुभव वाले भारतीय नागरिक, तय क्षेत्रों में।",
+    "ur": "امریکی بیچلرز کے برابر ڈگری اور کم از کم 3 سال کے کام کے تجربے والے بھارتی شہری، مقررہ شعبوں میں۔"
+   },
+   "window": {
+    "en": "Once a year, usually around the middle of the year; check usief.org.in",
+    "hi": "साल में एक बार, आमतौर पर साल के मध्य में; usief.org.in देखें",
+    "ur": "سال میں ایک بار، عام طور پر سال کے وسط میں؛ usief.org.in دیکھیں"
+   },
+   "status": {
+    "en": "Check USIEF for the next round.",
+    "hi": "अगले दौर के लिए USIEF देखें।",
+    "ur": "اگلے دور کے لیے USIEF دیکھیں۔"
+   },
+   "apply": "https://www.usief.org.in",
+   "info": "https://www.usief.org.in"
+  },
+  {
+   "slug": "commonwealth",
+   "name": {
+    "en": "Commonwealth Scholarships (UK)",
+    "hi": "कॉमनवेल्थ छात्रवृत्ति (ब्रिटेन)",
+    "ur": "دولتِ مشترکہ اسکالرشپ (برطانیہ)"
+   },
+   "by": "Commonwealth Scholarship Commission",
+   "levels": [
+    "abroad",
+    "pg",
+    "phd"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "Fees, living allowance and travel for master's or PhD study in the UK",
+    "hi": "ब्रिटेन में मास्टर्स या PhD के लिए फ़ीस, भत्ता और यात्रा",
+    "ur": "برطانیہ میں ماسٹرز یا PhD کے لیے فیس، الاؤنس اور سفر"
+   },
+   "who": {
+    "en": "Citizens of eligible Commonwealth countries. Which awards are open to India changes each year, so check first.",
+    "hi": "पात्र कॉमनवेल्थ देशों के नागरिक। भारत के लिए कौन-सी छात्रवृत्तियाँ खुली हैं, यह हर साल बदलता है, पहले जाँचें।",
+    "ur": "اہل دولتِ مشترکہ ممالک کے شہری۔ بھارت کے لیے کون سے وظائف کھلے ہیں، یہ ہر سال بدلتا ہے، پہلے جانچیں۔"
+   },
+   "window": {
+    "en": "Varies by award",
+    "hi": "छात्रवृत्ति के अनुसार अलग",
+    "ur": "وظیفے کے مطابق مختلف"
+   },
+   "status": {
+    "en": "Check the official site.",
+    "hi": "आधिकारिक साइट देखें।",
+    "ur": "سرکاری سائٹ دیکھیں۔"
+   },
+   "apply": "https://cscuk.fcdo.gov.uk",
+   "info": "https://cscuk.fcdo.gov.uk"
+  },
+  {
+   "slug": "erasmus-mundus",
+   "name": {
+    "en": "Erasmus Mundus Joint Masters (Europe)",
+    "hi": "इरास्मस मुंडस जॉइंट मास्टर्स (यूरोप)",
+    "ur": "ایراسمس منڈس جوائنٹ ماسٹرز (یورپ)"
+   },
+   "by": "European Union",
+   "levels": [
+    "abroad",
+    "pg"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "Full scholarships for joint master's degrees taught in two or more European countries",
+    "hi": "दो या अधिक यूरोपीय देशों में पढ़ाई वाले संयुक्त मास्टर्स के लिए पूरी छात्रवृत्ति",
+    "ur": "دو یا زیادہ یورپی ممالک میں پڑھائے جانے والے مشترکہ ماسٹرز کے لیے مکمل وظیفہ"
+   },
+   "who": {
+    "en": "Graduates from any country; each programme sets its own rules.",
+    "hi": "किसी भी देश के स्नातक; हर कार्यक्रम के अपने नियम हैं।",
+    "ur": "کسی بھی ملک کے گریجویٹ؛ ہر پروگرام کے اپنے قواعد ہیں۔"
+   },
+   "window": {
+    "en": "Most programmes accept applications between October and January",
+    "hi": "ज़्यादातर कार्यक्रम अक्टूबर से जनवरी के बीच आवेदन लेते हैं",
+    "ur": "زیادہ تر پروگرام اکتوبر سے جنوری کے درمیان درخواستیں لیتے ہیں"
+   },
+   "status": {
+    "en": "Many programmes are open now; check each one.",
+    "hi": "कई कार्यक्रम अभी खुले हैं; हर एक जाँचें।",
+    "ur": "کئی پروگرام ابھی کھلے ہیں؛ ہر ایک جانچیں۔"
+   },
+   "apply": "https://erasmus-plus.ec.europa.eu",
+   "info": "https://erasmus-plus.ec.europa.eu"
+  },
+  {
+   "slug": "daad",
+   "name": {
+    "en": "DAAD Scholarships (Germany)",
+    "hi": "डीएएडी छात्रवृत्ति (जर्मनी)",
+    "ur": "ڈی اے اے ڈی اسکالرشپ (جرمنی)"
+   },
+   "by": "German Academic Exchange Service",
+   "levels": [
+    "abroad",
+    "pg",
+    "phd"
+   ],
+   "groups": [
+    "all"
+   ],
+   "income": null,
+   "amount": {
+    "en": "Monthly stipend, insurance and travel for master's, PhD and research stays in Germany",
+    "hi": "जर्मनी में मास्टर्स, PhD और शोध के लिए मासिक वजीफ़ा, बीमा और यात्रा",
+    "ur": "جرمنی میں ماسٹرز، PhD اور تحقیق کے لیے ماہانہ وظیفہ، بیمہ اور سفر"
+   },
+   "who": {
+    "en": "Graduates and researchers; each programme has its own rules and dates.",
+    "hi": "स्नातक और शोधकर्ता; हर कार्यक्रम के अपने नियम और तिथियाँ।",
+    "ur": "گریجویٹ اور محققین؛ ہر پروگرام کے اپنے قواعد اور تاریخیں۔"
+   },
+   "window": {
+    "en": "Varies by programme",
+    "hi": "कार्यक्रम के अनुसार अलग",
+    "ur": "پروگرام کے مطابق مختلف"
+   },
+   "status": {
+    "en": "Check the official site.",
+    "hi": "आधिकारिक साइट देखें।",
+    "ur": "سرکاری سائٹ دیکھیں۔"
+   },
+   "apply": "https://www.daad.in",
+   "info": "https://www.daad.in"
+  }
+ ],
+ "states": [
+  [
+   "Maharashtra (MahaDBT)",
+   "https://mahadbt.maharashtra.gov.in"
+  ],
+  [
+   "Uttar Pradesh",
+   "https://scholarship.up.gov.in"
+  ],
+  [
+   "Bihar",
+   "https://pmsonline.bihar.gov.in"
+  ],
+  [
+   "Karnataka (SSP)",
+   "https://ssp.karnataka.gov.in"
+  ],
+  [
+   "Telangana (ePASS)",
+   "https://telanganaepass.cgg.gov.in"
+  ],
+  [
+   "West Bengal (SVMCM)",
+   "https://svmcm.wbhed.gov.in"
+  ],
+  [
+   "Madhya Pradesh",
+   "https://scholarshipportal.mp.nic.in"
+  ],
+  [
+   "Goa",
+   "https://cmscholarship.goa.gov.in"
+  ]
+ ],
+ "more": [
+  [
+   "National Scholarship Portal",
+   "https://scholarships.gov.in"
+  ],
+  [
+   "myScheme (government schemes)",
+   "https://www.myscheme.gov.in"
+  ],
+  [
+   "Athletic scholarships (sports)",
+   "https://www.athleticscholarships.net"
+  ]
+ ]
+}

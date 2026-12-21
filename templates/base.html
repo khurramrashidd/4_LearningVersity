@@ -1,0 +1,107 @@
+{% from "_icons.html" import icon %}<!DOCTYPE html>
+<html lang="{{ lang }}" dir="{{ dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ APP_NAME }}: {{ t('app_tagline') }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ t('hero_sub') }}{% endblock %}">
+<meta name="theme-color" content="#0F4784">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:image" content="{{ APP_URL }}/static/img/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}?v={{ ASSET_V }}">
+{% block head %}{% endblock %}
+<script>try{var th=localStorage.getItem('pd_theme');if(th)document.documentElement.dataset.theme=th;}catch(e){}</script>
+</head>
+<body class="lang-{{ lang }}">
+<a class="skip" href="#main">{{ t('skip_link') }}</a>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="/" aria-label="{{ APP_NAME }}">
+      <img src="/static/img/logo.svg" width="40" height="40" alt="">
+      <span class="brand-text"><strong>{{ APP_NAME }}</strong><small>{{ t('app_tagline') }}</small></span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="/quizzes" class="{{ 'on' if request.path in ('/quizzes', '/practice', '/daily', '/mock', '/practice/ai', '/join') or request.path.startswith('/mock') }}">{{ icon('quiz', 18) }}<span>{{ t('nav_practice') }}</span></a>
+      <a href="/planner" class="{{ 'on' if request.path in ('/planner', '/flashcards') }}">{{ icon('calendar', 18) }}<span>{{ t('nav_planner') }}</span></a>
+      <a href="/portal" class="{{ 'on' if request.path == '/portal' or request.path.startswith('/doubts') }}">{{ icon('chat', 18) }}<span>{{ t('nav_doubts') }}</span></a>
+      <a href="/tutors" class="{{ 'on' if request.path.startswith('/tutors') or request.path.startswith('/bookings') }}">{{ icon('users', 18) }}<span>{{ t('nav_tutors') }}</span></a>
+      <a href="/scholarships" class="{{ 'on' if request.path.startswith('/scholarships') }}">{{ icon('award', 18) }}<span>{{ t('nav_scholarships') }}</span></a>
+      <a href="/courses" class="{{ 'on' if request.path in ('/courses', '/resources', '/careers') }}">{{ icon('book', 18) }}<span>{{ t('nav_courses') }}</span></a>
+    </nav>
+    <div class="tools">
+      <div class="langs" role="group" aria-label="{{ t('lang_label') }}">
+        {% for code, name in LANGS.items() %}<a href="{{ lang_url(code) }}" lang="{{ code }}" class="{{ 'on' if code == lang }}">{{ name }}</a>{% endfor %}
+      </div>
+      <button class="iconbtn" type="button" data-theme-toggle aria-label="{{ t('theme_toggle') }}" title="{{ t('theme_toggle') }}">{{ icon('moon', 18) }}</button>
+      {% if user %}
+      <a class="iconbtn" href="/notifications" title="{{ t('nav_alerts') }}" aria-label="{{ t('nav_alerts') }}">{{ icon('bell', 18) }}{% if unread %}<b class="badge">{{ unread }}</b>{% endif %}</a>
+      <a class="iconbtn" href="/dashboard" title="{{ t('nav_dashboard') }}">{{ icon('user', 18) }}<span class="hide-sm">{{ user.display_name|truncate(14, True, '…') }}</span></a>
+      {% if is_admin %}<a class="iconbtn" href="/admin" title="{{ t('nav_admin') }}">{{ icon('shield', 18) }}</a>{% endif %}
+      {% else %}
+      <a class="iconbtn" href="/login">{{ t('nav_login') }}</a>
+      <a class="btn btn-amber btn-small" href="/signup">{{ t('nav_signup') }}</a>
+      {% endif %}
+      <button class="iconbtn install" type="button" data-install hidden title="{{ t('install_app') }}">{{ icon('install', 18) }}</button>
+    </div>
+  </div>
+</header>
+{% if store_kind == 'sqlite' and request.path in ('/', '/portal', '/tutors', '/signup', '/donate', '/circles') %}
+<div class="demo-note"><div class="wrap small">{{ icon('alert', 16) }} {{ t('demo_note') }}</div></div>
+{% endif %}
+{% with msgs = get_flashed_messages(with_categories=true) %}{% if msgs %}
+<div class="wrap flashes" role="status">{% for cat, m in msgs %}<p class="flash flash-{{ cat }}">{{ m }}</p>{% endfor %}</div>
+{% endif %}{% endwith %}
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<div class="toast" data-toast role="status" aria-live="polite" hidden></div>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand">
+      <img src="/static/img/ibtidaa-logo-card.png" alt="Ibtidaa Tech" width="150" height="55" loading="lazy">
+      <p><strong>{{ t('footer_made_by') }}</strong><br>{{ COMPANY.tagline }}</p>
+      <p class="muted small">{{ t('footer_note') }}</p>
+      <p class="small"><a class="inline" href="tel:14416">{{ icon('phone', 14) }} {{ t('footer_talk') }}</a></p>
+    </div>
+    <div>
+      <h3>{{ t('footer_learn') }}</h3>
+      <a href="/quizzes">{{ t('nav_practice') }}</a><a href="/daily">{{ t('nav_daily') }}</a><a href="/mock">{{ t('nav_mock') }}</a>
+      <a href="/tutor">{{ t('nav_ai_tutor') }}</a><a href="/planner">{{ t('nav_planner') }}</a><a href="/flashcards">{{ t('nav_flashcards') }}</a>
+      <a href="/learn">{{ t('nav_learn') }}</a><a href="/languages">{{ t('nav_languages') }}</a><a href="/worksheet">{{ t('nav_worksheet') }}</a>
+    </div>
+    <div>
+      <h3>{{ t('footer_help') }}</h3>
+      <a href="/portal">{{ t('nav_doubts') }}</a><a href="/tutors">{{ t('nav_tutors') }}</a><a href="/circles">{{ t('nav_circles') }}</a>
+      <a href="/scholarships">{{ t('nav_scholarships') }}</a><a href="/careers">{{ t('nav_careers') }}</a><a href="/courses">{{ t('nav_courses') }}</a>
+      <a href="/resources">{{ t('nav_resources') }}</a><a href="/donate">{{ t('nav_donate') }}</a><a href="/join">{{ t('nav_join') }}</a>
+      <a href="/class">{{ t('nav_class') }}</a><a href="/literacy-tracker">{{ t('nav_data') }}</a>
+    </div>
+    <div>
+      <h3>{{ COMPANY.name }}</h3>
+      <a href="/about">{{ t('nav_about') }}</a><a href="/impact">{{ t('nav_impact') }}</a><a href="/contact">{{ t('nav_contact') }}</a>
+      <a href="/developers">{{ t('nav_api') }}</a><a href="/verify">{{ t('nav_verify') }}</a>
+      <a href="{{ SUBSIDYSAATHI_URL }}" rel="noopener" target="_blank">SubsidySaathi</a>
+      <a href="{{ ROTIBANK_URL }}" rel="noopener" target="_blank">RotiBank</a>
+      <a href="{{ SEHATDOST_URL }}" rel="noopener" target="_blank">SehatDost</a>
+      <a href="{{ COMPANY.website }}" rel="noopener" target="_blank">ibtidaatech.com</a>
+      <div class="sdg-badges">{% for s in SDGS %}<a href="/about#sdg" class="sdg" style="--sdg: {{ s.color }}">SDG {{ s.n }}</a>{% endfor %}</div>
+      <p class="small muted">v{{ APP_VERSION }} · <a class="inline" href="{{ REPO_URL }}" rel="noopener" target="_blank">{{ t('source_code') }}</a></p>
+    </div>
+  </div>
+  <div class="wrap"><p class="small muted disclaimer">{{ icon('shield', 14) }} {{ t('footer_safety') }}</p></div>
+</footer>
+<script>window.PD={lang:"{{ lang }}",speech:"{{ speech_lang }}",csrf:"{{ csrf }}",signedIn:{{ 'true' if user else 'false' }},i18n:{copied:{{ t('copied')|tojson }},saved:{{ t('saved')|tojson }},deleted:{{ t('deleted')|tojson }},confirmDelete:{{ t('confirm_delete')|tojson }},aiWorking:{{ t('ai_working')|tojson }},aiNone:{{ t('ai_none')|tojson }},syncOn:{{ t('sync_on')|tojson }},syncOff:{{ t('sync_off')|tojson }},syncFail:{{ t('sync_fail')|tojson }},noVoice:{{ t('no_voice')|tojson }},right:{{ t('q_right')|tojson }},wrong:{{ t('q_wrong')|tojson }},answer:{{ t('q_answer_is')|tojson }},timeUp:{{ t('time_up')|tojson }},reminderNow:{{ t('rem_now')|tojson }},netFail:{{ t('net_fail')|tojson }},check:{{ t('check_all')|tojson }},mockAll:{{ t('mock_answer_all')|tojson }},listen:{{ t('listen_btn')|tojson }},loading:{{ t('loading')|tojson }},explanation:{{ t('explanation')|tojson }},aiNote:{{ t('ai_practice_note')|tojson }},report:{{ t('report')|tojson }},score:{{ t('score')|tojson }},streak:{{ t('streak_t')|tojson }}}};</script>
+<script src="{{ url_for('static', filename='js/app.js') }}?v={{ ASSET_V }}" defer></script>
+<script src="{{ url_for('static', filename='js/tools.js') }}?v={{ ASSET_V }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

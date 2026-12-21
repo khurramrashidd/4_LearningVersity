@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_resources') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('resources_title') }}</h1><p>{{ t('resources_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="grid3">
+    <a class="card tile big-tile" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener">{{ icon('book', 28) }}<b>{{ t('res_ncert') }}</b><small>{{ t('res_ncert_d') }}</small></a>
+    <a class="card tile big-tile" href="https://ndl.iitkgp.ac.in/" target="_blank" rel="noopener">{{ icon('doc', 28) }}<b>{{ t('res_ndl') }}</b><small>{{ t('res_ndl_d') }}</small></a>
+    <a class="card tile big-tile" href="/worksheet">{{ icon('print', 28) }}<b>{{ t('nav_worksheet') }}</b><small>{{ t('res_ws_d') }}</small></a>
+  </div>
+  <div class="card section">
+    <h2>{{ icon('search', 20) }} {{ t('res_search_t') }}</h2>
+    <form class="filter-bar" data-resource-search><input name="q" maxlength="80" required placeholder="{{ t('res_search_ph') }}">
+      <button class="btn" type="submit" name="where" value="ndl">{{ t('res_ndl') }}</button><button class="btn btn-ghost" type="submit" name="where" value="google">Google</button></form>
+  </div>
+  <h2 class="section">{{ t('free_platforms') }}</h2>
+  <ul class="rows">{% for c in courses %}<li><span><b>{{ c.name }}</b><br><small class="muted">{{ tr(c.about) }}</small></span><a class="btn btn-small btn-ghost" href="{{ c.url }}" target="_blank" rel="noopener">{{ icon('external', 14) }}</a></li>{% endfor %}</ul>
+</div>
+{% endblock %}

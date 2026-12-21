@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+.pytest_cache/
+.ruff_cache/
+.env
+*.db
+firebase-setup/
+serviceAccount*.json
+*-firebase-adminsdk-*.json

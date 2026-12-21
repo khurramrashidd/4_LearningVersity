@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import report_box, helpline_box, share with context %}
+{% block title %}{{ d.title }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/portal">{{ t('nav_doubts') }}</a> · {{ t('dsub_' ~ d.subject) }}{% if d.level %} · {{ t(LEVEL_KEYS[d.level]) }}{% endif %}</p><h1>{{ d.title }}</h1>
+  <p>{{ t('asked_by', name=t('anonymous') if d.anonymous else user_label(d.user)) }} · {{ ago(d.created) }}</p></div></section>
+<div class="wrap section narrow">
+  {% if d.crisis %}{{ helpline_box() }}{% endif %}
+  {% if d.body %}<div class="card prewrap">{{ d.body }}</div>{% endif %}
+  <h2 class="section">{{ t('answers_n', n=answers|length) }}</h2>
+  {% for a in answers %}
+  <article class="card answer-card{{ ' helpful' if a.helpful }}">
+    <p class="answer-by">{{ icon('cap', 16) }} <b>{{ user_label(a.teacher) }}</b> <span class="verified">{{ icon('check', 12) }} {{ t('verified_teacher') }}</span> <small class="muted">{{ ago(a.created) }}</small>{% if a.helpful %} <span class="chip-static small ok-text">{{ icon('star', 12) }} {{ t('helpful') }}</span>{% endif %}</p>
+    <div class="prewrap">{{ a.body }}</div>
+    <div class="row small">
+      {% if user and user.username == d.user and not a.helpful %}<form method="post" action="/answers/{{ a.id }}/helpful"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-small btn-ghost" type="submit">{{ icon('star', 14) }} {{ t('mark_helpful') }}</button></form>{% endif %}
+      {{ report_box('answers', a.id) }}
+    </div>
+  </article>
+  {% else %}<p class="empty">{{ t('no_answers_yet') }}</p>{% endfor %}
+  {% if sv.is_teacher(user) or is_admin %}
+  <form class="card post-form section" method="post" action="/doubts/{{ d.id }}/answer">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field">{{ t('your_answer') }}<textarea name="body" rows="6" maxlength="2500" minlength="10" required></textarea></label>
+    <button class="btn" type="submit">{{ icon('send', 16) }} {{ t('post_answer') }}</button>
+  </form>
+  {% elif user %}<p class="small muted">{{ t('only_teachers') }} <a href="/profile#verify">{{ t('become_teacher') }}</a></p>{% endif %}
+  {{ share(APP_URL ~ '/doubts/' ~ d.id, d.title) }}
+  {{ report_box('doubts', d.id) }}
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+{
+ "checked": "21 December 2026",
+ "items": [
+  {
+   "slug": "pcm",
+   "after": "10",
+   "name": {
+    "en": "Science with Maths (PCM)",
+    "hi": "विज्ञान गणित के साथ (PCM)",
+    "ur": "سائنس ریاضی کے ساتھ (PCM)"
+   },
+   "about": {
+    "en": "Physics, Chemistry and Maths. Leads to engineering, architecture, computer science, pure sciences, defence and data careers.",
+    "hi": "भौतिकी, रसायन और गणित। इंजीनियरिंग, आर्किटेक्चर, कंप्यूटर विज्ञान, शुद्ध विज्ञान, रक्षा और डेटा करियर की ओर।",
+    "ur": "طبیعیات، کیمیا اور ریاضی۔ انجینئرنگ، آرکیٹیکچر، کمپیوٹر سائنس، خالص سائنس، دفاع اور ڈیٹا کیریئر کی طرف۔"
+   },
+   "next": [
+    "B.Tech / B.E.",
+    "B.Sc.",
+    "B.Arch",
+    "BCA",
+    "NDA"
+   ],
+   "exams": [
+    "jee-main",
+    "jee-adv",
+    "cuet-ug",
+    "nda"
+   ]
+  },
+  {
+   "slug": "pcb",
+   "after": "10",
+   "name": {
+    "en": "Science with Biology (PCB)",
+    "hi": "विज्ञान जीवविज्ञान के साथ (PCB)",
+    "ur": "سائنس حیاتیات کے ساتھ (PCB)"
+   },
+   "about": {
+    "en": "Physics, Chemistry and Biology. Leads to medicine, nursing, pharmacy, physiotherapy, agriculture and life sciences.",
+    "hi": "भौतिकी, रसायन और जीवविज्ञान। चिकित्सा, नर्सिंग, फ़ार्मेसी, फ़िज़ियोथेरेपी, कृषि और जीव विज्ञान की ओर।",
+    "ur": "طبیعیات، کیمیا اور حیاتیات۔ طب، نرسنگ، فارمیسی، فزیوتھراپی، زراعت اور حیاتیاتی علوم کی طرف۔"
+   },
+   "next": [
+    "MBBS / BDS",
+    "B.Sc. Nursing",
+    "B.Pharm",
+    "B.Sc. Agriculture",
+    "BPT"
+   ],
+   "exams": [
+    "neet-ug",
+    "cuet-ug"
+   ]
+  },
+  {
+   "slug": "commerce",
+   "after": "10",
+   "name": {
+    "en": "Commerce",
+    "hi": "वाणिज्य",
+    "ur": "کامرس"
+   },
+   "about": {
+    "en": "Accounts, business studies and economics. Leads to accounting (CA, CMA), company secretary, banking, finance and business.",
+    "hi": "लेखा, व्यवसाय अध्ययन और अर्थशास्त्र। लेखाकार (CA, CMA), कंपनी सचिव, बैंकिंग, वित्त और व्यापार की ओर।",
+    "ur": "اکاؤنٹس، بزنس اسٹڈیز اور معاشیات۔ اکاؤنٹنسی (CA، CMA)، کمپنی سیکرٹری، بینکنگ، مالیات اور کاروبار کی طرف۔"
+   },
+   "next": [
+    "B.Com",
+    "BBA",
+    "CA / CMA / CS",
+    "BMS",
+    "Economics"
+   ],
+   "exams": [
+    "cuet-ug",
+    "clat"
+   ]
+  },
+  {
+   "slug": "arts",
+   "after": "10",
+   "name": {
+    "en": "Arts / Humanities",
+    "hi": "कला / मानविकी",
+    "ur": "آرٹس / ہیومینٹیز"
+   },
+   "about": {
+    "en": "History, political science, languages, psychology and more. Leads to law, teaching, journalism, design, civil services and social work.",
+    "hi": "इतिहास, राजनीति विज्ञान, भाषाएँ, मनोविज्ञान आदि। कानून, शिक्षण, पत्रकारिता, डिज़ाइन, सिविल सेवा और सामाजिक कार्य की ओर।",
+    "ur": "تاریخ، سیاسیات، زبانیں، نفسیات وغیرہ۔ قانون، تدریس، صحافت، ڈیزائن، سول سروسز اور سماجی کام کی طرف۔"
+   },
+   "next": [
+    "B.A.",
+    "LLB (5-year)",
+    "B.Ed. (later)",
+    "Journalism",
+    "Design"
+   ],
+   "exams": [
+    "cuet-ug",
+    "clat",
+    "nda"
+   ]
+  },
+  {
+   "slug": "vocational",
+   "after": "10",
+   "name": {
+    "en": "ITI, polytechnic diploma or vocational course",
+    "hi": "आईटीआई, पॉलिटेक्निक डिप्लोमा या व्यावसायिक कोर्स",
+    "ur": "آئی ٹی آئی، پولی ٹیکنک ڈپلومہ یا پیشہ ورانہ کورس"
+   },
+   "about": {
+    "en": "Practical training for jobs such as electrician, fitter, computer operator or nurse assistant. Diploma holders can join B.Tech in the 2nd year (lateral entry).",
+    "hi": "इलेक्ट्रीशियन, फ़िटर, कंप्यूटर ऑपरेटर या नर्स सहायक जैसी नौकरियों का व्यावहारिक प्रशिक्षण। डिप्लोमा धारक B.Tech के दूसरे वर्ष में (लेटरल एंट्री) जा सकते हैं।",
+    "ur": "الیکٹریشن، فٹر، کمپیوٹر آپریٹر یا نرس اسسٹنٹ جیسی ملازمتوں کی عملی تربیت۔ ڈپلومہ والے B.Tech کے دوسرے سال میں (لیٹرل انٹری) جا سکتے ہیں۔"
+   },
+   "next": [
+    "ITI trade",
+    "Polytechnic diploma",
+    "Apprenticeship",
+    "NIOS vocational"
+   ],
+   "exams": [
+    "polytechnic"
+   ]
+  },
+  {
+   "slug": "open",
+   "after": "any",
+   "name": {
+    "en": "Open schooling (NIOS) and skills",
+    "hi": "मुक्त विद्यालय (NIOS) और कौशल",
+    "ur": "اوپن اسکولنگ (NIOS) اور ہنر"
+   },
+   "about": {
+    "en": "Left school or need to work? NIOS lets you finish Class 10 or 12 at your own pace; Skill India and apprenticeships add job skills.",
+    "hi": "स्कूल छूट गया या काम करना है? NIOS से अपनी गति से कक्षा 10 या 12 पूरी करें; स्किल इंडिया और अप्रेंटिसशिप से नौकरी के कौशल जोड़ें।",
+    "ur": "اسکول چھوٹ گیا یا کام کرنا ہے؟ NIOS سے اپنی رفتار سے جماعت 10 یا 12 مکمل کریں؛ اسکل انڈیا اور اپرنٹس شپ سے روزگار کے ہنر شامل کریں۔"
+   },
+   "next": [
+    "NIOS Class 10 / 12",
+    "Skill India courses",
+    "Apprenticeship (apprenticeshipindia.gov.in)"
+   ],
+   "exams": [
+    "polytechnic"
+   ]
+  }
+ ]
+}

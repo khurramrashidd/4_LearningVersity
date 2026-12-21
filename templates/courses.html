@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_courses') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('courses_title') }}</h1><p>{{ t('courses_sub') }}</p></div></section>
+<div class="wrap section">
+  <form class="card filter-bar" method="get">
+    <select name="level"><option value="">{{ t('any_level') }}</option>{% for k in ('p', 'm', 's', 'h', 'ug', 'pg') %}<option value="{{ k }}" {{ 'selected' if level == k }}>{{ t('clevel_' ~ k) }}</option>{% endfor %}</select>
+    <select name="in"><option value="">{{ t('any_language') }}</option>{% for code, name in LANGS.items() %}<option value="{{ code }}" {{ 'selected' if lg == code }}>{{ name }}</option>{% endfor %}</select>
+    <button class="btn" type="submit">{{ icon('search', 16) }} {{ t('filter') }}</button>
+  </form>
+  <div class="card-grid">
+    {% for c in rows %}
+    <article class="card course-card">
+      <h3>{{ c.name }}</h3><p>{{ tr(c.about) }}</p>
+      <p class="small muted">{% for l in c.levels %}{{ t('clevel_' ~ l) }}{{ ', ' if not loop.last }}{% endfor %} · {% for l in c.langs %}{{ LANGS[l] }}{{ ', ' if not loop.last }}{% endfor %}</p>
+      <a class="btn btn-small" href="{{ c.url }}" target="_blank" rel="noopener">{{ icon('external', 14) }} {{ t('open_site') }}</a>
+    </article>
+    {% else %}<p class="empty">{{ t('no_match') }}</p>{% endfor %}
+  </div>
+
+  <h2 class="section">{{ t('search_any_subject') }}</h2>
+  <div class="card">
+    <form class="filter-bar" data-course-search>
+      <select name="level">{% for l in old_levels %}<option value="{{ l }}">{{ t('olevel_' ~ l) }}</option>{% endfor %}</select>
+      <input name="q" maxlength="60" required placeholder="{{ t('subject_ph') }}">
+      <button class="btn" type="submit" name="where" value="youtube">YouTube</button>
+      <button class="btn btn-ghost" type="submit" name="where" value="coursera">Coursera</button>
+      <button class="btn btn-ghost" type="submit" name="where" value="google">Google</button>
+    </form>
+    <p class="small muted">{{ t('search_note') }}</p>
+  </div>
+</div>
+{% endblock %}

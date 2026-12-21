@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_contact') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('contact_title') }}</h1><p>{{ t('contact_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card post-form" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="grid2"><label class="field">{{ t('name') }}<input name="name" maxlength="60" value="{{ form.name or (user.display_name if user else '') }}"></label>
+    <label class="field">{{ t('email_opt') }}<input type="email" name="email" maxlength="120" value="{{ form.email or (user.email if user else '') }}"></label></div>
+    <label class="field">{{ t('message') }}<textarea name="message" rows="5" maxlength="1500" required>{{ form.message or '' }}</textarea></label>
+    <button class="btn btn-amber" type="submit">{{ icon('send', 16) }} {{ t('send') }}</button>
+  </form>
+  <div class="card"><p>{{ t('contact_form_old') }}</p><a class="btn btn-ghost" href="{{ CONTACT_FORM }}" target="_blank" rel="noopener">{{ icon('external', 14) }} Google Form</a>
+    <p class="small">{{ icon('send', 14) }} <a class="inline" href="mailto:{{ COMPANY.email }}">{{ COMPANY.email }}</a> · <a class="inline" href="{{ COMPANY.whatsapp }}" target="_blank" rel="noopener">WhatsApp</a></p></div>
+</div>
+{% endblock %}

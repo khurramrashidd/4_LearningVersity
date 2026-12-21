@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_api') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('dev_title') }}</h1><p>{{ t('dev_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  <div class="card"><h2>{{ icon('code', 20) }} JSON API</h2>
+  <div class="table-wrap"><table><thead><tr><th>{{ t('method') }}</th><th>{{ t('path') }}</th><th>{{ t('what') }}</th></tr></thead><tbody>
+  {% for m, p, k in [('GET', '/api/health', 'api_health'), ('GET', '/api/questions?level=m&subject=maths&n=10&lang=hi', 'api_questions'), ('POST', '/api/check', 'api_check'),
+    ('GET', '/api/daily?level=s', 'api_daily'), ('GET', '/api/scholarships?level=ug&group=girls&income=4', 'api_scholarships'), ('GET', '/api/scholarships/<slug>', 'api_scholarship'),
+    ('GET', '/api/courses?level=s&in=hi', 'api_courses'), ('GET', '/api/exams', 'api_exams'), ('GET', '/api/careers', 'api_careers'),
+    ('GET', '/api/data/adult?countries=IND,WLD', 'api_data'), ('GET', '/api/states', 'api_states'), ('GET', '/api/verify/<code>', 'api_verify'),
+    ('POST', '/api/tutor', 'api_tutor'), ('POST', '/api/practice/ai', 'api_ai'), ('GET', '/api/decks', 'api_decks'), ('GET', '/get-questions', 'api_legacy')] %}
+  <tr><td><code>{{ m }}</code></td><td><code>{{ p }}</code></td><td>{{ t(k) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <pre class="code-block">curl -X POST {{ APP_URL }}/api/check -H "Content-Type: application/json" \
+  -d '{"answers": {"m-ma-04": 1}, "lang": "en"}'</pre></div>
+  <div class="card section"><h2>{{ icon('code', 20) }} MCP</h2><p>{{ t('dev_mcp') }}</p>
+  <pre class="code-block">python mcp_server.py          # stdio
+python mcp_server.py --http   # http://127.0.0.1:8000/mcp</pre>
+  <p class="small">practice_questions · check_answers · daily_challenge · find_scholarships · free_courses · exam_calendar · career_paths · literacy_data · state_literacy · verify_certificate · impact_stats</p></div>
+</div>
+{% endblock %}

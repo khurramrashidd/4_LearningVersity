@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_impact') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('impact_title') }}</h1><p>{{ t('impact_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="statgrid big">
+    {% for key in ('learners', 'practice', 'answered', 'sessions', 'hours', 'items', 'class_quizzes', 'attempts', 'certs', 'teachers', 'ngos', 'circles') %}
+    <div><b>{{ impact[key] }}</b><span>{{ t('im_' ~ key) }}</span></div>
+    {% endfor %}
+  </div>
+  <p class="small muted section">{{ t('impact_note') }}</p>
+  <div class="sdg-badges">{% for s in SDGS %}<a href="/about#sdg" class="sdg" style="--sdg: {{ s.color }}">SDG {{ s.n }}</a>{% endfor %}</div>
+</div>
+{% endblock %}

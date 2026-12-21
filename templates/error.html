@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="wrap narrow section center errorpage">
+  <p class="bigcode">{{ code }}</p><h1>{{ title }}</h1><p>{{ text }}</p>
+  <p><a class="btn" href="/">{{ t('go_home') }}</a> <a class="btn btn-ghost" href="/quizzes">{{ t("nav_practice") }}</a></p>
+</div>
+{% endblock %}

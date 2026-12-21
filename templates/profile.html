@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_profile') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap narrow"><h1>{{ t('nav_profile') }}</h1><p>@{{ user.username }}{% if user.minor %} · {{ t('under18') }}{% endif %}</p></div></section>
+<div class="wrap narrow section">
+  <form class="card post-form" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="grid2">
+      <label class="field">{{ t('f_display_name') }}<input name="display_name" maxlength="60" value="{{ user.display_name }}"></label>
+      <label class="field">{{ t('city') }}<input name="city" maxlength="60" value="{{ user.city }}"></label>
+      <label class="field">{{ t('f_school') }}<input name="school" maxlength="100" value="{{ user.school or '' }}"></label>
+      <label class="field">{{ t('f_class') }}<input name="klass" maxlength="20" value="{{ user.klass or '' }}"></label>
+      {% if not user.minor %}<label class="field">{{ t('phone_opt') }}<input name="phone" inputmode="tel" maxlength="14" value="{{ user.phone }}"></label>{% endif %}
+      <label class="field">{{ t('email_opt') }}<input type="email" name="email" maxlength="120" value="{{ user.email }}"></label>
+    </div>
+    <label class="field">{{ t('f_about') }}<textarea name="about" rows="3" maxlength="400">{{ user.about }}</textarea></label>
+    <label class="field">{{ t('lang_label') }}<select name="lang">{% for code, name in LANGS.items() %}<option value="{{ code }}" {{ 'selected' if user.lang == code }}>{{ name }}</option>{% endfor %}</select></label>
+    <label class="checkline"><input type="checkbox" name="email_alerts" value="1" {{ 'checked' if user.email_alerts }}> {{ t('email_alerts') }}</label>
+    {% if not user.verified %}<input type="hidden" name="minor_box" value="1"><label class="checkline"><input type="checkbox" name="minor" value="1" {{ 'checked' if user.minor }}> {{ t('f_minor') }}</label>{% endif %}
+    <button class="btn" type="submit">{{ t('save') }}</button>
+  </form>
+
+  {% if not user.minor %}
+  <div class="card section" id="verify">
+    <h2>{{ icon('shield', 20) }} {{ t('verify_title') }}</h2>
+    {% if user.verified %}<p class="ok-text">{{ t('verify_done', role=t('role_' ~ user.role)) }}</p>
+    {% elif user.verify_status == 'pending' %}<p>{{ t('verify_pending_d') }}</p>
+    {% else %}
+    {% if user.verify_status == 'rejected' %}<p class="bad-text">{{ t('verify_rejected') }}</p>{% endif %}
+    <p class="small muted">{{ t('verify_lead') }}</p>
+    <details {{ 'open' if request.args.get('as') != 'ngo' }}><summary class="btn btn-ghost btn-small">{{ t('verify_teacher') }}</summary>
+      <form method="post" class="post-form plain"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="teacher">
+        <div class="grid2">
+          <label class="field">{{ t('f_school_name') }}<input name="school" maxlength="100" required value="{{ user.school or '' }}"></label>
+          <label class="field">{{ t('f_udise') }}<input name="udise" inputmode="numeric" maxlength="11" pattern="\d{11}"><small class="muted">{{ t('f_udise_d') }}</small></label>
+          <label class="field">{{ t('f_id_code') }}<input name="id_code" maxlength="30"><small class="muted">{{ t('f_id_code_d') }}</small></label>
+          <label class="field">{{ t('f_subjects') }}<input name="subjects" maxlength="120" required placeholder="Maths, Science"></label>
+          <label class="field">{{ t('f_classes') }}<input name="classes" maxlength="60" placeholder="6-10"></label>
+          <label class="field">{{ t('f_experience') }}<input type="number" name="experience" min="0" max="60" value="0"></label>
+          <label class="field">{{ t('f_languages') }}<input name="languages" maxlength="80" placeholder="Hindi, English"></label>
+          <label class="field">{{ t('f_phone_req') }}<input name="phone" inputmode="tel" maxlength="14" required value="{{ user.phone }}"></label>
+        </div>
+        <button class="btn" type="submit">{{ t('verify_send') }}</button>
+      </form></details>
+    <details {{ 'open' if request.args.get('as') == 'ngo' }}><summary class="btn btn-ghost btn-small">{{ t('verify_ngo') }}</summary>
+      <form method="post" class="post-form plain"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="ngo">
+        <div class="grid2">
+          <label class="field">{{ t('f_org') }}<input name="org_name" maxlength="100" required></label>
+          <label class="field">{{ t('f_udise') }}<input name="udise" inputmode="numeric" maxlength="11" pattern="\d{11}"></label>
+          <label class="field">{{ t('f_reg_no') }}<input name="id_code" maxlength="30"></label>
+          <label class="field">{{ t('f_website') }}<input name="website" maxlength="120"></label>
+          <label class="field">{{ t('f_address') }}<input name="address" maxlength="200"></label>
+          <label class="field">{{ t('f_phone_req') }}<input name="phone" inputmode="tel" maxlength="14" required value="{{ user.phone }}"></label>
+        </div>
+        <button class="btn" type="submit">{{ t('verify_send') }}</button>
+      </form></details>
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="card section"><h2>{{ icon('lock', 20) }} {{ t('my_data') }}</h2><p class="small">{{ t('my_data_d') }}</p>
+    {% if synced %}<button class="btn btn-ghost btn-small" type="button" data-records-delete>{{ t('delete_synced') }}</button>{% else %}<p class="small muted">{{ t('nothing_synced') }}</p>{% endif %}
+    <p><a class="btn btn-ghost btn-small" href="/logout">{{ t('nav_logout') }}</a></p></div>
+</div>
+{% endblock %}

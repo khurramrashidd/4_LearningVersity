@@ -1,0 +1,74 @@
+{% from "_icons.html" import icon %}
+{% macro report_box(coll, id) -%}
+{% if user %}
+<details class="report"><summary>{{ t('report') }}</summary>
+  <form method="post" action="/report">
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="coll" value="{{ coll }}"><input type="hidden" name="id" value="{{ id }}">
+    <input type="hidden" name="back" value="{{ request.path }}">
+    <textarea name="reason" rows="2" maxlength="300" placeholder="{{ t('report_ph') }}"></textarea>
+    <button class="btn btn-small btn-ghost" type="submit">{{ t('report_send') }}</button>
+  </form>
+</details>
+{% endif %}
+{%- endmacro %}
+{% macro share(url, text) -%}
+<div class="row share-row">
+  <a class="btn btn-wa btn-small" href="{{ whatsapp(text ~ ' ' ~ url) }}" target="_blank" rel="noopener">{{ icon('whatsapp', 16) }} WhatsApp</a>
+  <button class="btn btn-ghost btn-small" type="button" data-share data-share-url="{{ url }}" data-share-text="{{ text }}">{{ icon('share', 16) }} {{ t('share') }}</button>
+</div>
+{%- endmacro %}
+{% macro level_select(name='level', value='', any=True) -%}
+<select name="{{ name }}">{% if any %}<option value="">{{ t('any_level') }}</option>{% endif %}
+{% for k in ('p', 'm', 's', 'h', 'g') %}<option value="{{ k }}" {{ 'selected' if value == k }}>{{ t(LEVEL_KEYS[k]) }}</option>{% endfor %}</select>
+{%- endmacro %}
+{% macro subject_select(name='subject', value='', any=True, only=None) -%}
+<select name="{{ name }}">{% if any %}<option value="">{{ t('all_subjects') }}</option>{% endif %}
+{% for s in (only or quiz.ALL_SUBJECTS) %}<option value="{{ s }}" {{ 'selected' if value == s }}>{{ t('subj_' ~ s) }}</option>{% endfor %}</select>
+{%- endmacro %}
+{% macro doubt_card(d) -%}
+<a class="card doubt-card{{ ' is-sample' if d.sample }}" href="/doubts/{{ d.id }}">
+  <div class="pills"><span class="kind-pill">{{ t('dsub_' ~ d.subject) }}</span>{% if d.level %}<span class="chip-static small">{{ t(LEVEL_KEYS[d.level]) }}</span>{% endif %}{% if d.sample %}<span class="sample-pill">{{ t('sample') }}</span>{% endif %}</div>
+  <h3>{{ d.title }}</h3>
+  <p class="meta">{{ icon('chat', 14) }} {{ t('answers_n', n=d.answers) }}{% if d.solved %} · <span class="ok-text">{{ icon('check', 14) }} {{ t('solved') }}</span>{% endif %} · {{ ago(d.created) }}</p>
+</a>
+{%- endmacro %}
+{% macro slot_card(s, show_book=True) -%}
+<article class="card slot-card{{ ' is-sample' if s.sample }}">
+  <div class="pills"><span class="kind-pill">{{ t('dsub_' ~ s.subject) }}</span><span class="chip-static small">{{ t('mode_' ~ s.mode) }}</span>{% if s.level %}<span class="chip-static small">{{ t(LEVEL_KEYS[s.level]) }}</span>{% endif %}{% if s.sample %}<span class="sample-pill">{{ t('sample') }}</span>{% endif %}</div>
+  <h3>{{ user_label(s.teacher) }} <span class="verified">{{ icon('check', 12) }} {{ t('verified_teacher') }}</span></h3>
+  <p class="meta">{{ icon('calendar', 16) }} {{ when(s.start, '%a %d %b, %I:%M %p') }} · {{ t('minutes_n', n=s.minutes) }}</p>
+  {% if s.language %}<p class="meta">{{ icon('globe', 16) }} {{ s.language }}</p>{% endif %}
+  {% if s.mode == 'centre' and s.place %}<p class="meta">{{ icon('pin', 16) }} {{ s.place }}</p>{% endif %}
+  {% if show_book %}
+  {% if user and user.username != s.teacher and not s.sample %}
+  <details class="book-box"><summary class="btn btn-small">{{ t('book_session') }}</summary>
+    <form method="post" action="/slots/{{ s.id }}/book" class="post-form plain">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label class="field">{{ t('book_reason') }}<input name="reason" maxlength="300" placeholder="{{ t('book_reason_ph') }}"></label>
+      {% if user.minor %}<label class="checkline"><input type="checkbox" name="guardian_ok" value="1" required> {{ t('guardian_ok') }}</label>{% endif %}
+      <button class="btn btn-small" type="submit">{{ t('book_confirm') }}</button>
+    </form>
+  </details>
+  {% elif not user %}<a class="btn btn-small btn-ghost" href="/login?next=/tutors">{{ t('login_to_book') }}</a>{% endif %}
+  {% endif %}
+</article>
+{%- endmacro %}
+{% macro helpline_box() -%}
+<div class="crisis-box">{{ icon('heart', 22) }}
+  <div><b>{{ t('crisis_t') }}</b><p>{{ t('crisis_d') }}</p>
+  <div class="row"><a class="btn" href="tel:14416">{{ icon('phone', 16) }} Tele-MANAS 14416</a><a class="btn btn-ghost" href="tel:1098">{{ icon('phone', 16) }} {{ t('num_1098') }} 1098</a></div></div>
+</div>
+{%- endmacro %}
+{% macro question_card(r, n, result=None) -%}
+{% set res = (result.results|selectattr('id', 'equalto', r.id)|first) if result else None %}
+<fieldset class="card quiz-item{{ ' right' if res and res.ok }}{{ ' wrong' if res and not res.ok }}" data-qid="{{ r.id }}">
+  <legend class="quiz-q-text"><span class="qnum">{{ n }}</span> {{ r.q }}</legend>
+  <div class="opts">
+  {% for o in r.opts %}
+    <label class="opt{{ ' is-answer' if res and o.i == res.answer }}{{ ' is-chosen' if res and o.i == res.chosen }}"><input type="radio" name="a_{{ r.id }}" value="{{ o.i }}" {{ 'checked' if res and o.i == res.chosen }} {{ 'disabled' if res }}> <span>{{ o.text }}</span></label>
+  {% endfor %}
+  </div>
+  <input type="hidden" name="ids" value="{{ r.id }}">
+  <div class="quiz-feedback" data-feedback {{ 'hidden' if not res }}>{% if res %}<b>{{ t('q_right') if res.ok else t('q_wrong') }}</b> {% if not res.ok %}{{ t('q_answer_is') }} <b>{{ res.answer_text }}</b>. {% endif %}{{ res.explanation }}{% endif %}</div>
+</fieldset>
+{%- endmacro %}

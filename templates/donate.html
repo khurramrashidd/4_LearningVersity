@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_donate') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('donate_title') }}</h1><p>{{ t('donate_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="grid2">
+    <div class="card">
+      <h2>{{ icon('gift', 20) }} {{ t('give_item') }}</h2>
+      {% if user %}
+      <form method="post" class="post-form plain" data-donate-form>
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <label class="field">{{ t('item_kind') }}<select name="kind" data-don-kind>{% for k in sv.DONATION_KINDS %}<option value="{{ k }}" {{ 'selected' if form.kind == k }}>{{ t('dkind_' ~ k) }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('item_title') }}<input name="title" maxlength="100" required value="{{ form.title or '' }}" placeholder="{{ t('item_title_ph') }}"></label>
+        <div class="grid3">
+          <label class="field">{{ t('quantity') }}<input type="number" name="quantity" min="1" max="500" value="{{ form.quantity or 1 }}"></label>
+          <label class="field">{{ t('for_class') }}<input name="klass" maxlength="20" value="{{ form.klass or '' }}" placeholder="9"></label>
+          <label class="field">{{ t('condition') }}<select name="condition">{% for c in ('new', 'good', 'used') %}<option value="{{ c }}">{{ t('cond_' ~ c) }}</option>{% endfor %}</select></label>
+        </div>
+        <label class="field">{{ t('details') }}<textarea name="details" rows="2" maxlength="600">{{ form.details or '' }}</textarea></label>
+        <label class="field">{{ t('city') }}<input name="city" maxlength="60" value="{{ form.city or user.city }}"></label>
+        <div data-device-only hidden>
+          <label class="checkline"><input type="checkbox" name="wiped" value="1"> {{ t('wiped') }}</label>
+          <label class="checkline"><input type="checkbox" name="charger" value="1"> {{ t('charger') }}</label>
+        </div>
+        <label class="field">{{ t('to_ngo') }}<select name="ngo"><option value="">{{ t('any_ngo') }}</option>{% for n in ngos %}<option value="{{ n.username }}">{{ n.display_name }}{% if n.city %} ({{ n.city }}){% endif %}</option>{% endfor %}</select></label>
+        <button class="btn btn-amber" type="submit">{{ icon('send', 16) }} {{ t('post_item') }}</button>
+      </form>
+      {% else %}<p>{{ t('donate_login') }}</p><a class="btn" href="/login?next=/donate">{{ t('nav_login') }}</a>{% endif %}
+      <p class="small muted">{{ t('donate_rules') }}</p>
+    </div>
+    <div>
+      <form class="card filter-bar" method="get"><input name="city" value="{{ city or '' }}" placeholder="{{ t('city') }}"><select name="kind"><option value="">{{ t('all_items') }}</option>{% for k in sv.DONATION_KINDS %}<option value="{{ k }}" {{ 'selected' if kind == k }}>{{ t('dkind_' ~ k) }}</option>{% endfor %}</select><button class="btn" type="submit">{{ icon('search', 16) }}</button></form>
+      <h2>{{ t('offered_items') }}</h2>
+      {% for d in rows %}
+      <a class="card item-card{{ ' is-sample' if d.sample }}" href="/donate/{{ d.id }}"><div class="pills"><span class="kind-pill">{{ t('dkind_' ~ d.kind) }}</span>{% if d.sample %}<span class="sample-pill">{{ t('sample') }}</span>{% endif %}</div>
+        <h3>{{ d.title }}{% if d.quantity > 1 %} × {{ d.quantity }}{% endif %}</h3><p class="meta">{{ icon('pin', 14) }} {{ d.city }} · {{ ago(d.created) }}</p></a>
+      {% else %}<p class="empty">{{ t('no_items') }}</p>{% endfor %}
+      {% if sv.is_ngo(user) %}<p class="small">{{ t('ngo_can_accept') }}</p>{% else %}<p class="small muted">{{ t('ngo_join') }} <a href="/profile#verify">{{ t('ngo_apply') }}</a></p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

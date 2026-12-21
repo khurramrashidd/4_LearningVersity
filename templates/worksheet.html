@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, subject_select with context %}
+{% block title %}{{ t('nav_worksheet') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_worksheet') }}</h1><p>{{ t('worksheet_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card post-form" method="get" action="/worksheet.pdf" target="_blank">
+    <label class="field">{{ t('ws_title') }}<input name="title" maxlength="80" placeholder="{{ t('ws_title_ph') }}"></label>
+    <div class="grid3">
+      <label class="field">{{ t('choose_level') }}{{ level_select('level', 'm', True) }}</label>
+      <label class="field">{{ t('choose_subject') }}{{ subject_select('subject', '', True) }}</label>
+      <label class="field">{{ t('how_many') }}<select name="n">{% for n in (5, 10, 15, 20, 30) %}<option {{ 'selected' if n == 10 }}>{{ n }}</option>{% endfor %}</select></label>
+    </div>
+    <label class="field">{{ t('ws_language') }}<select name="lang">{% for code, name in LANGS.items() %}<option value="{{ code }}" {{ 'selected' if code == lang }}>{{ name }}</option>{% endfor %}</select></label>
+    <label class="checkline"><input type="checkbox" name="key" value="1" checked> {{ t('ws_with_key') }}</label>
+    <button class="btn btn-amber" type="submit">{{ icon('print', 18) }} {{ t('ws_make') }}</button>
+    <p class="small muted">{{ t('ws_note') }}</p>
+  </form>
+</div>
+{% endblock %}

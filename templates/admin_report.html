@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ t('adm_reports') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/admin#reports">{{ t('nav_admin') }}</a></p><h1>{{ t('adm_reports') }}: {{ r.coll }}</h1><p>@{{ r.user }} · {{ r.reason }}</p></div></section>
+<div class="wrap section narrow">
+  <div class="card"><pre class="prewrap small">{{ item|tojson(indent=1) }}</pre></div>
+  {% if msgs %}<div class="card section chat"><h2>{{ t('chat_t') }}</h2><ul class="chat-list">{% for m in msgs %}<li><b>@{{ m.user }}</b> <small class="muted">{{ when(m.created) }}</small><div class="prewrap">{{ m.text }}</div></li>{% endfor %}</ul></div>{% endif %}
+  <p><a class="btn btn-ghost" href="/admin#reports">{{ t('back') }}</a></p>
+</div>
+{% endblock %}

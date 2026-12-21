@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_learn') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('learn_title') }}</h1><p>{{ t('learn_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="tabs" role="tablist">
+    {% for tab, ic in (('letters', 'abc'), ('numbers', 'chart'), ('count', 'star'), ('sums', 'plus'), ('read', 'book')) %}
+    <button class="tab{{ ' on' if loop.first }}" type="button" role="tab" data-tab="{{ tab }}">{{ icon(ic, 16) }} {{ t('learn_' ~ tab) }}</button>{% endfor %}
+  </div>
+  <section class="tab-panel" data-panel="letters">
+    <div class="row small"><span>{{ t('script_label') }}</span>
+      {% for code, name in LANGS.items() %}<button class="chip{{ ' on-chip' if code == lang }}" type="button" data-letter-lang="{{ code }}">{{ name }}</button>{% endfor %}</div>
+    <div class="letter-grid" data-letter-grid></div>
+    <p class="small muted">{{ t('tap_to_hear') }}</p>
+  </section>
+  <section class="tab-panel" data-panel="numbers" hidden>
+    <div class="num-grid" data-num-grid></div>
+    <p class="small muted">{{ t('tap_to_hear') }}</p>
+  </section>
+  <section class="tab-panel" data-panel="count" hidden>
+    <div class="card game" data-count-game><p class="game-q">{{ t('count_q') }}</p><div class="count-things" data-count-things></div><div class="row center-row" data-count-opts></div><p class="game-score" data-count-score></p></div>
+  </section>
+  <section class="tab-panel" data-panel="sums" hidden>
+    <div class="card game" data-sum-game>
+      <div class="row center-row small"><button class="chip on-chip" type="button" data-sum-op="+">+</button><button class="chip" type="button" data-sum-op="-">−</button><button class="chip" type="button" data-sum-op="x">×</button></div>
+      <p class="sum-q" data-sum-q></p><div class="row center-row" data-sum-opts></div><p class="game-score" data-sum-score></p>
+    </div>
+  </section>
+  <section class="tab-panel" data-panel="read" hidden>
+    <ul class="read-list">{% for r in fln.reading %}<li class="card"><p class="read-main">{{ tr(r) }}</p>{% if lang != 'en' %}<p class="small muted">{{ r.en }}</p>{% endif %}
+      <button class="btn btn-small btn-ghost" type="button" data-speak="{{ tr(r) }}" data-speak-lang="{{ lang }}">{{ icon('speaker', 14) }} {{ t('listen_btn') }}</button></li>{% endfor %}</ul>
+  </section>
+</div>
+<script type="application/json" id="fln-data">{{ fln|tojson }}</script>
+<script type="application/json" id="learn-text">{{ {"right": t('q_right'), "wrong": t('try_again'), "score": t('game_score'), "lang": lang}|tojson }}</script>
+{% endblock %}

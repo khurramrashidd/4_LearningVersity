@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select with context %}
+{% block title %}{{ t('nav_circles') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('circles_title') }}</h1><p>{{ t('circles_sub') }}</p><a class="btn btn-amber" href="/circles/new">{{ icon('plus', 16) }} {{ t('new_circle') }}</a></div></section>
+<div class="wrap section">
+  <form class="card filter-bar" method="get">{{ level_select('level', level) }}<button class="btn" type="submit">{{ icon('search', 16) }} {{ t('filter') }}</button></form>
+  {% if mine %}<h2>{{ t('my_circles') }}</h2><div class="card-grid">{% for c in mine %}<a class="card circle-card" href="/circles/{{ c.id }}"><h3>{{ c.name }}</h3><p class="meta">{{ t('members_n', n=c.members|length) }} · {{ t('posts_n', n=c.posts) }}</p></a>{% endfor %}</div>{% endif %}
+  <h2 class="section">{{ t('all_circles') }}</h2>
+  <div class="card-grid">{% for c in rows %}<a class="card circle-card{{ ' is-sample' if c.sample }}" href="/circles/{{ c.id }}"><div class="pills">{% if c.level %}<span class="kind-pill">{{ t(LEVEL_KEYS[c.level]) }}</span>{% endif %}{% if c.exam %}<span class="chip-static small">{{ c.exam }}</span>{% endif %}{% if c.sample %}<span class="sample-pill">{{ t('sample') }}</span>{% endif %}</div>
+    <h3>{{ c.name }}</h3><p class="small">{{ c.about|truncate(120) }}</p><p class="meta">{{ icon('users', 14) }} {{ t('members_n', n=c.members|length) }} · {{ t('posts_n', n=c.posts) }}</p></a>{% else %}<p class="empty">{{ t('no_circles') }}</p>{% endfor %}</div>
+  <p class="small muted">{{ t('circles_rules') }}</p>
+</div>
+{% endblock %}

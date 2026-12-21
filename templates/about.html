@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_about') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('about_title') }}</h1><p class="lead">{{ t('about_lead') }}</p></div></section>
+<div class="wrap section about">
+  <section class="block card"><h2>{{ t('about_what_t') }}</h2><p>{{ t('about_what_d') }}</p></section>
+  <section class="block card section" id="sdg"><h2>{{ t('about_sdg_t') }}</h2>
+    <div class="sdg-cards">{% for s in SDGS %}<a class="sdg-card" style="--sdg: {{ s.color }}" href="https://sdgs.un.org/goals/goal{{ s.n }}" target="_blank" rel="noopener"><b>{{ s.n }}</b><h3>{{ t(s.title) }}</h3><p>{{ t(s.text) }}</p></a>{% endfor %}</div></section>
+  <section class="block card section"><h2>{{ t('about_safety_t') }}</h2><p>{{ t('about_safety_d') }}</p></section>
+  <section class="block card section"><h2>{{ t('about_facts_t') }}</h2><p>{{ t('about_facts_d') }}</p></section>
+  <section class="block card section"><h2>{{ t('about_privacy_t') }}</h2><p>{{ t('about_privacy_d') }}</p></section>
+  <section class="block card section"><h2>{{ t('about_ai_t') }}</h2><p>{{ t('about_ai_d') }}</p></section>
+  <section class="block card section"><h2>{{ t('about_history_t') }}</h2><p>{{ t('about_history_d') }}</p></section>
+  <section class="block by section"><img src="/static/img/ibtidaa-logo-card.png" alt="Ibtidaa Tech" width="200" height="74" loading="lazy">
+    <div><h2>{{ COMPANY.name }}</h2><p>{{ COMPANY.mission }}</p><p class="small">{{ t('built_by') }} <a href="{{ AUTHOR.linkedin }}" target="_blank" rel="noopener">{{ AUTHOR.name }}</a> · <a href="{{ REPO_URL }}" target="_blank" rel="noopener">GitHub</a></p></div></section>
+</div>
+{% endblock %}

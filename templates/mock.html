@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, subject_select with context %}
+{% block title %}{{ t('nav_mock') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_mock') }}</h1><p>{{ t('mock_sub', n=quiz.MOCK_SIZE, m=quiz.MOCK_MINUTES, p=quiz.PASS_PERCENT) }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card post-form" method="post" action="/mock/start">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <div class="grid2">
+      <label class="field">{{ t('choose_level') }}{{ level_select('level', '', True) }}</label>
+      <label class="field">{{ t('choose_subject') }}{{ subject_select('subject', '', True) }}</label>
+    </div>
+    <ul class="rules small"><li>{{ t('mock_rule1', m=quiz.MOCK_MINUTES) }}</li><li>{{ t('mock_rule2') }}</li><li>{{ t('mock_rule3', p=quiz.PASS_PERCENT) }}</li></ul>
+    {% if not user %}<p class="small muted">{{ t('cert_login') }} <a href="/login?next=/mock">{{ t('nav_login') }}</a></p>{% endif %}
+    <button class="btn btn-amber" type="submit">{{ icon('timer', 18) }} {{ t('mock_start') }}</button>
+  </form>
+  {% if certs %}
+  <h2 class="section">{{ t('my_certs') }}</h2>
+  <ul class="rows">{% for c in certs %}<li><span>{{ t(LEVEL_KEYS[c.level or 'g']) }} · {{ t('subj_' ~ c.subject) if c.subject else t('all_subjects') }} · <b>{{ c.percent }}%</b> <small class="muted">{{ day_of(c.created) }}</small></span><a class="btn btn-small btn-ghost" href="/cert/{{ c.code }}.pdf" target="_blank">{{ icon('download', 14) }} PDF</a></li>{% endfor %}</ul>
+  {% endif %}
+</div>
+{% endblock %}

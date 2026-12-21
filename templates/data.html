@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_data') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('data_title') }}</h1><p>{{ t('data_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="card">
+    <h2>{{ icon('chart', 20) }} {{ t('wb_title') }}</h2>
+    <form class="filter-bar" data-wb-form>
+      <select name="indicator">{% for k in indicators %}<option value="{{ k }}">{{ t('ind_' ~ k) }}</option>{% endfor %}</select>
+      <fieldset class="chips country-pick"><legend class="sr-only">{{ t('countries') }}</legend>
+        {% for code, name in countries.items() %}<label class="chip"><input type="checkbox" name="c" value="{{ code }}" {{ 'checked' if code in ('IND', 'WLD', 'BGD') }}> {{ name }}</label>{% endfor %}</fieldset>
+      <button class="btn" type="submit">{{ t('show') }}</button>
+    </form>
+    <div class="chart-box" data-wb-chart aria-live="polite"></div>
+    <div data-wb-table></div>
+    <p class="small muted">{{ t('wb_source') }}</p>
+  </div>
+  <div class="card section">
+    <h2>{{ icon('pin', 20) }} {{ t('states_title') }}</h2>
+    <p class="muted small">{{ t('states_sub', india=states.india['2011']) }}</p>
+    <div class="state-bars" role="list">
+      {% for s in states.states %}
+      <div class="state-bar" role="listitem" title="{{ s.name }}: {{ s['2011'] }}% (2001: {{ s['2001'] }}%)">
+        <span class="sb-name">{{ s.name }}</span>
+        <span class="sb-track"><span class="sb-2001" style="width: {{ s['2001'] }}%"></span><span class="sb-2011" style="width: {{ s['2011'] }}%"></span><span class="sb-india" style="left: {{ states.india['2011'] }}%"></span></span>
+        <span class="sb-val">{{ s['2011'] }}%</span>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="legend small"><span class="key k2011"></span> 2011 <span class="key k2001"></span> 2001 <span class="key kindia"></span> {{ t('india_avg') }}</p>
+    <p class="small muted">{{ states.source }}. {{ states.note }}</p>
+  </div>
+</div>
+<script type="application/json" id="wb-text">{{ {"loading": t('loading'), "fail": t('wb_fail'), "none": t('wb_none'), "year": t('year'), "latest": t('latest')}|tojson }}</script>
+{% endblock %}

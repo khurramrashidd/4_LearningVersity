@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_admin') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('nav_admin') }}</h1><p>{{ t('admin_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="statgrid">{% for key in ('learners', 'practice', 'answered', 'sessions', 'teachers', 'ngos') %}<div><b>{{ impact[key] }}</b><span>{{ t('im_' ~ key) }}</span></div>{% endfor %}</div>
+  {% macro act(do, coll='', id='', username='', anchor='', label='', ghost=False) -%}
+  <form method="post" action="/admin/action" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="{{ do }}"><input type="hidden" name="coll" value="{{ coll }}"><input type="hidden" name="id" value="{{ id }}"><input type="hidden" name="username" value="{{ username }}"><input type="hidden" name="anchor" value="{{ anchor }}"><button class="btn btn-small{{ ' btn-ghost' if ghost }}" type="submit">{{ label }}</button></form>
+  {%- endmacro %}
+  <section class="card section" id="verify"><h2>{{ t('adm_verify') }} ({{ q.verify|length }})</h2>
+    {% for u in q.verify %}<div class="adm-row"><div><b>{{ u.display_name }}</b> @{{ u.username }} · {{ t('role_' ~ u.role) }} · {{ u.phone }}<br>
+      <small>{% for k, v in (u.verify or {}).items() if v %}{{ k }}: <b>{{ v }}</b>{{ ' · ' if not loop.last }}{% endfor %}</small>
+      {% if u.verify and u.verify.udise %}<br><a class="inline small" href="https://udiseplus.gov.in/" target="_blank" rel="noopener">{{ t('check_udise') }}</a>{% endif %}</div>
+      <div class="row">{{ act('verify_yes', username=u.username, anchor='verify', label=t('approve')) }}{{ act('verify_no', username=u.username, anchor='verify', label=t('reject'), ghost=True) }}</div></div>
+    {% else %}<p class="muted">{{ t('none_yet') }}</p>{% endfor %}</section>
+  <section class="card section" id="submissions"><h2>{{ t('adm_questions') }} ({{ q.submissions|length }})</h2>
+    {% for s in q.submissions %}<div class="adm-row"><div><b>{{ tr(s.q) }}</b> <small class="muted">@{{ s.user }} · {{ t(LEVEL_KEYS[s.level]) }} · {{ t('subj_' ~ s.subject) }}</small>
+      <ol type="A" class="small">{% for o in s.opts %}<li class="{{ 'ok-text' if loop.index0 == s.ans }}">{{ tr(o) }}</li>{% endfor %}</ol>{% if s.exp and s.exp.en %}<small>{{ s.exp.en }}</small>{% endif %}</div>
+      <div class="row">{{ act('approve', 'submissions', s.id, anchor='submissions', label=t('approve')) }}{{ act('reject', 'submissions', s.id, anchor='submissions', label=t('reject'), ghost=True) }}</div></div>
+    {% else %}<p class="muted">{{ t('none_yet') }}</p>{% endfor %}</section>
+  <section class="card section" id="circles"><h2>{{ t('adm_circles') }} ({{ q.circles|length }})</h2>
+    {% for c in q.circles %}<div class="adm-row"><div><b>{{ c.name }}</b> <small class="muted">@{{ c.owner }}</small><br><small>{{ c.about }}</small></div>
+      <div class="row">{{ act('approve', 'circles', c.id, anchor='circles', label=t('approve')) }}{{ act('reject', 'circles', c.id, anchor='circles', label=t('reject'), ghost=True) }}</div></div>
+    {% else %}<p class="muted">{{ t('none_yet') }}</p>{% endfor %}</section>
+  <section class="card section" id="reports"><h2>{{ t('adm_reports') }} ({{ q.reports|length }})</h2>
+    {% for r in q.reports %}<div class="adm-row"><div><b>{{ r.coll }}</b> {{ r.item_id }} · @{{ r.user }} · {{ ago(r.created) }}<br><small>{{ r.reason }}</small> <a class="inline small" href="/admin/report/{{ r.id }}">{{ t('open') }}</a></div>
+      <div class="row">{% if r.coll != 'bookings' %}{{ act('hide', r.coll, r.item_id, anchor='reports', label=t('hide')) }}{{ act('unhide', r.coll, r.item_id, anchor='reports', label=t('keep'), ghost=True) }}{% else %}{{ act('done', r.coll, r.item_id, anchor='reports', label=t('resolved'), ghost=True) }}{% endif %}</div></div>
+    {% else %}<p class="muted">{{ t('none_yet') }}</p>{% endfor %}</section>
+  <section class="card section" id="feedback"><h2>{{ t('adm_feedback') }} ({{ q.feedback|length }})</h2>
+    {% for f in q.feedback %}<div class="adm-row"><div><b>{{ f.name or '-' }}</b> {{ f.email }} · {{ ago(f.created) }}<p class="prewrap small">{{ f.message }}</p></div><div>{{ act('done', 'feedback', f.id, anchor='feedback', label=t('resolved'), ghost=True) }}</div></div>
+    {% else %}<p class="muted">{{ t('none_yet') }}</p>{% endfor %}</section>
+  <section class="card section" id="users"><h2>{{ t('adm_users') }}</h2>
+    <div class="table-wrap"><table><tbody>{% for u in users %}<tr><td>{{ u.display_name }} <small class="muted">@{{ u.username }}</small></td><td>{{ t('role_' ~ u.role) }}{% if u.verified %} ✓{% endif %}{% if u.minor %} · {{ t('under18') }}{% endif %}</td><td>{{ day_of(u.created) }}</td>
+      <td>{% if not sv.is_admin(u) %}{{ act('unblock' if u.blocked else 'block', username=u.username, anchor='users', label=t('unblock') if u.blocked else t('block'), ghost=True) }}{% endif %}</td></tr>{% endfor %}</tbody></table></div></section>
+</div>
+{% endblock %}

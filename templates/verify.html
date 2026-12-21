@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_verify') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('verify_t') }}</h1><p>{{ t('verify_d') }}</p></div></section>
+<div class="wrap section narrow">
+  <form class="card filter-bar" method="get" action="/verify"><input name="code" value="{{ code }}" maxlength="12" placeholder="A1B2C3D4" class="code-in"><button class="btn" type="submit">{{ t('verify_go') }}</button></form>
+  {% if code %}
+    {% if cert %}
+    <div class="card verify-ok">{{ icon('check', 26) }}<div><h2>{{ t('verify_valid') }}</h2>
+      <p><b>{{ cert.name }}</b> · {{ t(LEVEL_KEYS[cert.level or 'g']) }} · {{ t('subj_' ~ cert.subject) if cert.subject else t('all_subjects') }}</p>
+      <p>{{ t('verify_score', s=cert.score, n=cert.total, p=cert.percent) }} · {{ day_of(cert.created) }}</p></div></div>
+    {% else %}<div class="card verify-no">{{ icon('x', 26) }}<div><h2>{{ t('verify_invalid') }}</h2><p>{{ t('verify_invalid_d') }}</p></div></div>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}

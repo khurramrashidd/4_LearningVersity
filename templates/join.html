@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_join') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('join_t') }}</h1><p>{{ t('join_d') }}</p></div></section>
+<div class="wrap section narrow center">
+  <form class="card post-form" method="get"><label class="field">{{ t('join_code') }}<input name="code" value="{{ code }}" maxlength="6" required autocomplete="off" class="code-in big" placeholder="ABC123"></label>
+    <button class="btn btn-amber btn-block" type="submit">{{ t('join_go') }}</button></form>
+  <p class="small muted">{{ t('join_sample') }} <a href="/join/DEMO42">DEMO42</a></p>
+</div>
+{% endblock %}

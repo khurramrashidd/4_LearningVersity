@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import question_card with context %}
+{% block title %}{{ t('nav_mock') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="wrap section narrow">
+  <div class="timer-bar card" data-timer data-minutes="{{ minutes }}">{{ icon('timer', 20) }} <b data-timer-left>{{ minutes }}:00</b> <span class="muted small">{{ t('mock_answer_all') }}</span></div>
+  <form method="post" action="/mock/submit" class="quiz-form" data-quiz-form data-mock>
+    <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="seed" value="{{ seed }}">
+    {% for r in rows %}{{ question_card(r, loop.index) }}{% endfor %}
+    <button class="btn btn-block btn-amber" type="submit">{{ icon('check', 18) }} {{ t('mock_submit') }}</button>
+  </form>
+</div>
+{% endblock %}

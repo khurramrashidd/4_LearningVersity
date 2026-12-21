@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import doubt_card, level_select, subject_select with context %}
+{% block title %}{{ t('nav_teach') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('teach_title') }}</h1><p>{{ t('teach_sub') }}</p></div></section>
+<div class="wrap section">
+  {% if not (sv.is_teacher(user) or is_admin) %}
+  <div class="card"><p>{{ t('teach_verify_first') }}</p><a class="btn" href="/profile#verify">{{ icon('cap', 16) }} {{ t('become_teacher') }}</a></div>
+  {% else %}
+  <div class="statgrid"><div><b>{{ stats.answers }}</b><span>{{ t('stat_answers') }}</span></div><div><b>{{ stats.sessions }}</b><span>{{ t('stat_sessions') }}</span></div>
+    <div><b>{{ stats.hours }}</b><span>{{ t('im_hours') }}</span></div><div><b>{{ stats.quizzes }}</b><span>{{ t('nav_class') }}</span></div></div>
+  <div class="tile-grid section">
+    <a class="card tile" href="/portal?show=open">{{ icon('chat', 22) }}<b>{{ t('answer_doubts') }}</b></a>
+    <a class="card tile" href="/tutors#my-slots">{{ icon('calendar', 22) }}<b>{{ t('offer_slot') }}</b></a>
+    <a class="card tile" href="/class">{{ icon('quiz', 22) }}<b>{{ t('nav_class') }}</b></a>
+    <a class="card tile" href="/worksheet">{{ icon('print', 22) }}<b>{{ t('nav_worksheet') }}</b></a>
+    <a class="card tile" href="/teach/certificate.pdf" target="_blank">{{ icon('award', 22) }}<b>{{ t('tutor_cert') }}</b></a>
+  </div>
+  <div class="two-col section">
+    <div>
+      <h2>{{ t('open_doubts') }}</h2>
+      {% for d in open_doubts %}{{ doubt_card(d) }}{% else %}<p class="muted">{{ t('no_open_doubts') }}</p>{% endfor %}
+    </div>
+    <div>
+      <form class="card post-form" method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <h2>{{ icon('plus', 20) }} {{ t('add_question') }}</h2><p class="small muted">{{ t('add_question_d') }}</p>
+        <div class="grid2"><label class="field">{{ t('choose_level') }}{{ level_select('level', 'm', False) }}</label><label class="field">{{ t('choose_subject') }}{{ subject_select('subject', 'maths', False) }}</label></div>
+        <label class="field">{{ t('question_en') }}<input name="q_0" maxlength="300" required></label>
+        <div class="grid2">{% for k in 'abcd' %}<input name="{{ k }}_0" maxlength="120" required placeholder="{{ t('option') }} {{ k|upper }}">{% endfor %}</div>
+        <label class="field">{{ t('correct') }}<select name="ans_0">{% for k in 'abcd' %}<option value="{{ k }}">{{ k|upper }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('explanation') }}<input name="exp_0" maxlength="300"></label>
+        <details><summary class="small">{{ t('add_translations') }}</summary><label class="field">हिन्दी<input name="q_hi_0" maxlength="300" lang="hi"></label><label class="field">اردو<input name="q_ur_0" maxlength="300" lang="ur" dir="rtl"></label></details>
+        <button class="btn" type="submit">{{ t('send_review') }}</button>
+      </form>
+      <h3>{{ t('my_submissions') }}</h3>
+      <ul class="rows small">{% for s in subs %}<li><span>{{ tr(s.q) }}</span><span class="state state-{{ s.status }}">{{ t('st_' ~ s.status) }}</span></li>{% else %}<li class="muted">{{ t('none_yet') }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

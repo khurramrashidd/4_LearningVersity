@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select, subject_select with context %}
+{% block title %}{{ t('nav_class') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('class_title') }}</h1><p>{{ t('class_sub') }}</p></div></section>
+<div class="wrap section">
+  {% if sv.is_teacher(user) or is_admin %}
+  <form class="card post-form" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <h2>{{ icon('plus', 20) }} {{ t('new_class_quiz') }}</h2>
+    <label class="field">{{ t('quiz_title') }}<input name="title" maxlength="100" required placeholder="{{ t('quiz_title_ph') }}"></label>
+    <div class="grid3">
+      <label class="field">{{ t('choose_level') }}{{ level_select('level', 'm') }}</label>
+      <label class="field">{{ t('choose_subject') }}{{ subject_select('subject', '') }}</label>
+      <label class="field">{{ t('from_bank') }}<select name="count">{% for n in (0, 5, 10, 15, 20, 30) %}<option value="{{ n }}" {{ 'selected' if n == 10 }}>{{ n }}</option>{% endfor %}</select></label>
+    </div>
+    <div class="grid2"><label class="field">{{ t('time_limit') }}<select name="minutes">{% for m in (0, 10, 15, 20, 30, 45, 60) %}<option value="{{ m }}">{{ t('no_limit') if m == 0 else t('minutes_n', n=m) }}</option>{% endfor %}</select></label>
+    <label class="checkline"><input type="checkbox" name="show_answers" value="1" checked> {{ t('show_answers_after') }}</label></div>
+    <details class="custom-qs"><summary>{{ t('own_questions') }}</summary>
+      {% for i in range(1, 6) %}
+      <div class="custom-q"><input name="q_{{ i }}" maxlength="300" placeholder="{{ t('q_n', n=i) }}">
+        <div class="grid2">{% for k in 'abcd' %}<input name="{{ k }}_{{ i }}" maxlength="120" placeholder="{{ t('option') }} {{ k|upper }}">{% endfor %}</div>
+        <label class="small">{{ t('correct') }} <select name="ans_{{ i }}">{% for k in 'abcd' %}<option value="{{ k }}">{{ k|upper }}</option>{% endfor %}</select></label>
+        <input name="exp_{{ i }}" maxlength="300" placeholder="{{ t('explanation_opt') }}"></div>
+      {% endfor %}
+    </details>
+    <button class="btn btn-amber" type="submit">{{ icon('quiz', 16) }} {{ t('make_quiz') }}</button>
+  </form>
+  <h2 class="section">{{ t('my_class_quizzes') }}</h2>
+  <ul class="rows">{% for q in mine %}<li><span><a href="/class/{{ q.id }}"><b>{{ q.title }}</b></a><br><small class="muted">{{ t('join_code') }} <b class="code">{{ q.code }}</b> · {{ t('attempts_n', n=attempts[q.id]) }} · {{ t('quiz_open') if q.open else t('quiz_closed') }}</small></span><a class="btn btn-small" href="/class/{{ q.id }}">{{ t('results') }}</a></li>{% else %}<li class="muted">{{ t('no_class_quizzes') }}</li>{% endfor %}</ul>
+  {% else %}
+  <div class="card"><p>{{ t('class_teachers_only') }}</p><a class="btn" href="/profile#verify">{{ icon('cap', 16) }} {{ t('become_teacher') }}</a> <a class="btn btn-ghost" href="/join">{{ t('nav_join') }}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_scholarships') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('sch_title') }}</h1><p>{{ t('sch_sub') }}</p></div></section>
+<div class="wrap section">
+  <form class="card filter-bar" method="get">
+    <select name="level" aria-label="{{ t('sch_level') }}"><option value="">{{ t('sch_level') }}</option>{% for k in ('school', 'ug', 'pg', 'phd', 'abroad') %}<option value="{{ k }}" {{ 'selected' if level == k }}>{{ t('slevel_' ~ k) }}</option>{% endfor %}</select>
+    <select name="group" aria-label="{{ t('sch_group') }}"><option value="">{{ t('sch_group') }}</option>{% for k in ('girls', 'sc', 'obc', 'disability', 'orphan', 'ner') %}<option value="{{ k }}" {{ 'selected' if group == k }}>{{ t('sgroup_' ~ k) }}</option>{% endfor %}</select>
+    <label class="inline-field">{{ t('sch_income') }} <input type="number" step="0.5" min="0" max="100" name="income" value="{{ income }}" class="mini-num"> {{ t('lakh') }}</label>
+    <input name="q" value="{{ q }}" maxlength="40" placeholder="{{ t('search') }}">
+    <button class="btn" type="submit">{{ icon('search', 16) }} {{ t('sch_find') }}</button>
+  </form>
+  <p class="small muted">{{ t('sch_checked', d=checked) }}</p>
+  <div class="card-grid">
+    {% for s in rows %}
+    <article class="card sch-card">
+      <div class="pills">{% for l in s.levels %}<span class="kind-pill">{{ t('slevel_' ~ l) }}</span>{% endfor %}{% for gr in s.groups if gr != 'all' %}<span class="chip-static small">{{ t('sgroup_' ~ gr) }}</span>{% endfor %}{% if saved[s.slug] %}<span class="chip-static small ok-text">{{ icon('bookmark', 12) }} {{ t('saved_label') }}</span>{% endif %}</div>
+      <h3><a href="/scholarships/{{ s.slug }}">{{ tr(s.name) }}</a></h3>
+      <p class="amount">{{ icon('rupee', 16) }} {{ tr(s.amount) }}</p>
+      <p class="small">{{ tr(s.who) }}</p>
+      {% if s.income %}<p class="small muted">{{ t('income_upto', n=s.income) }}</p>{% endif %}
+      <p class="small"><b>{{ t('sch_when') }}:</b> {{ tr(s.window) }}</p>
+      <p class="small status-line">{{ tr(s.status) }}</p>
+      <div class="row"><a class="btn btn-small" href="{{ s.apply }}" target="_blank" rel="noopener">{{ icon('external', 14) }} {{ t('apply_official') }}</a><a class="btn btn-small btn-ghost" href="/scholarships/{{ s.slug }}">{{ t('details') }}</a></div>
+    </article>
+    {% else %}<p class="empty">{{ t('no_match') }}</p>{% endfor %}
+  </div>
+  <div class="grid2 section">
+    <div class="card"><h2>{{ t('state_portals') }}</h2><ul class="rows">{% for n, u in states %}<li><span>{{ n }}</span><a class="btn btn-small btn-ghost" href="{{ u }}" target="_blank" rel="noopener">{{ icon('external', 14) }}</a></li>{% endfor %}</ul>
+      <p class="small muted">{{ t('state_portals_d') }}</p></div>
+    <div class="card"><h2>{{ t('more_links') }}</h2><ul class="rows">{% for n, u in more %}<li><span>{{ n }}</span><a class="btn btn-small btn-ghost" href="{{ u }}" target="_blank" rel="noopener">{{ icon('external', 14) }}</a></li>{% endfor %}</ul>
+      <p class="small"><a class="inline" href="{{ SUBSIDYSAATHI_URL }}" target="_blank" rel="noopener">SubsidySaathi</a>: {{ t('subsidy_link_d') }}</p>
+      <div class="flash flash-info small">{{ icon('shield', 14) }} {{ t('sch_scam') }}</div></div>
+  </div>
+</div>
+{% endblock %}

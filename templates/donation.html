@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ d.title }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/donate">{{ t('nav_donate') }}</a></p><h1>{{ d.title }}</h1>
+  <p>{{ t('dkind_' ~ d.kind) }} · {{ d.city }} · <span class="state state-{{ d.status }}">{{ t('st_' ~ d.status) }}</span></p></div></section>
+<div class="wrap section narrow">
+  <div class="card">
+    <p><b>{{ t('quantity') }}:</b> {{ d.quantity }}{% if d.klass %} · <b>{{ t('for_class') }}:</b> {{ d.klass }}{% endif %}{% if d.condition %} · {{ t('cond_' ~ d.condition) }}{% endif %}</p>
+    {% if d.details %}<p class="prewrap">{{ d.details }}</p>{% endif %}
+    {% if d.kind in sv.DEVICE_KINDS %}<p class="small">{{ icon('check', 14) }} {{ t('wiped') }}{% if d.charger %} · {{ t('charger') }}{% endif %}</p>{% endif %}
+    <p class="small muted">{{ t('offered_by', name=user_label(d.owner)) }} · {{ ago(d.created) }}</p>
+    {% if ngo %}<p>{{ icon('heart', 16) }} {{ t('accepted_by', name=ngo.display_name) }}</p>{% endif %}
+    {% if can_see_code and d.status == 'accepted' %}<div class="code-box"><span>{{ t('handover_code') }}</span><b>{{ d.code }}</b><small>{{ t('handover_code_d') }}</small></div>{% endif %}
+    <div class="row">
+      {% if sv.is_ngo(user) and d.status == 'open' and not d.sample and (not d.ngo or d.ngo == user.username) %}
+      <form method="post" action="/donate/{{ d.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="accept"><button class="btn" type="submit">{{ icon('check', 16) }} {{ t('accept_item') }}</button></form>{% endif %}
+      {% if user and d.status == 'accepted' and d.accepted_by == user.username %}
+      <form method="post" action="/donate/{{ d.id }}/action" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="received">
+        <input name="code" maxlength="4" inputmode="numeric" required placeholder="0000" class="mini-num" aria-label="{{ t('handover_code') }}"><button class="btn" type="submit">{{ t('mark_received') }}</button></form>{% endif %}
+      {% if user and (user.username == d.owner or is_admin) and d.status in ('open', 'accepted') %}
+      <form method="post" action="/donate/{{ d.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="cancel"><button class="btn btn-ghost btn-small" type="submit" data-confirm="{{ t('confirm_cancel') }}">{{ t('cancel') }}</button></form>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

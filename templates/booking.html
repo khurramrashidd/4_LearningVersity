@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import report_box with context %}
+{% block title %}{{ t('booking_t') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('booking_t') }}</h1>
+  <p class="on-dark">{{ icon('calendar', 16) }} {{ when(b.start, '%a %d %b %Y, %I:%M %p') }} · {{ t('minutes_n', n=b.minutes) }} · {{ t('mode_' ~ b.mode) }} <span class="state state-{{ b.status }}">{{ t('st_' ~ b.status) }}</span></p></div></section>
+<div class="wrap section narrow">
+  <div class="card">
+    <p><b>{{ t('tutor') }}:</b> {{ user_label(b.teacher) }} · <b>{{ t('learner') }}:</b> {{ user_label(b.user) }}{% if b.minor %} <span class="chip-static small">{{ t('under18') }}</span>{% endif %}</p>
+    <p><b>{{ t('choose_subject') }}:</b> {{ t('dsub_' ~ b.subject) }}{% if b.reason %} · {{ b.reason }}{% endif %}</p>
+    {% if b.status == 'booked' %}
+      {% if b.mode == 'video' and slot.link %}<p><a class="btn" href="{{ slot.link }}" target="_blank" rel="noopener">{{ icon('external', 16) }} {{ t('join_video') }}</a></p>
+      {% elif b.mode == 'video' %}<p class="small muted">{{ t('video_link_soon') }}</p>
+      {% elif b.mode == 'centre' %}<p>{{ icon('pin', 16) }} {{ slot.place }}</p>
+      {% else %}<p class="small muted">{{ t('phone_mode_note') }}</p>{% endif %}
+    {% endif %}
+    <div class="row">
+      {% if b.status == 'booked' %}
+      <form method="post" action="/bookings/{{ b.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="cancel"><button class="btn btn-ghost btn-small" type="submit" data-confirm="{{ t('confirm_cancel') }}">{{ t('cancel') }}</button></form>
+      {% if is_teacher_side %}
+      <form method="post" action="/bookings/{{ b.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="done"><button class="btn btn-small" type="submit">{{ icon('check', 14) }} {{ t('mark_done') }}</button></form>
+      <form method="post" action="/bookings/{{ b.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="no_show"><button class="btn btn-ghost btn-small" type="submit">{{ t('no_show') }}</button></form>
+      {% endif %}{% endif %}
+    </div>
+  </div>
+  <div class="card section chat">
+    <h2>{{ icon('chat', 20) }} {{ t('chat_t') }}</h2>
+    <p class="small muted">{{ t('chat_note') }}</p>
+    <ul class="chat-list">{% for m in msgs %}<li class="{{ 'me' if m.user == user.username }}"><b>{{ user_label(m.user) }}</b> <small class="muted">{{ when(m.created) }}</small><div class="prewrap">{{ m.text }}</div></li>{% else %}<li class="muted">{{ t('no_messages') }}</li>{% endfor %}</ul>
+    {% if b.status in ('booked', 'done') %}
+    <form method="post" action="/bookings/{{ b.id }}/action" class="row"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="message">
+      <input name="text" maxlength="800" required placeholder="{{ t('chat_ph') }}" aria-label="{{ t('chat_ph') }}"><button class="btn" type="submit">{{ icon('send', 16) }}</button></form>
+    {% endif %}
+  </div>
+  {{ report_box('bookings', b.id) }}
+</div>
+{% endblock %}

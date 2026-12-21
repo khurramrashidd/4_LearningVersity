@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import doubt_card, slot_card with context %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">{{ t('hero_eyebrow') }}</p>
+      <h1>{{ t('hero_title') }}</h1>
+      <p class="lead">{{ t('hero_sub') }}</p>
+      <div class="row">
+        <a class="btn btn-amber" href="/daily">{{ icon('target', 18) }} {{ t('nav_daily') }}</a>
+        <a class="btn btn-white" href="/quizzes">{{ icon('quiz', 18) }} {{ t('start_practice') }}</a>
+        <a class="btn btn-outline-white" href="/scholarships">{{ icon('award', 18) }} {{ t('find_scholarship') }}</a>
+      </div>
+      <p class="small on-dark">{{ icon('lock', 14) }} {{ t('hero_privacy') }}</p>
+    </div>
+    <div class="hero-side">
+      {% if daily_first %}
+      <div class="card glass daily-teaser">
+        <p class="eyebrow">{{ t('daily_today') }}</p>
+        <p class="teaser-q">{{ daily_first.q }}</p>
+        <a class="btn btn-amber btn-small" href="/daily">{{ t('daily_go') }} {{ icon('arrow', 16) }}</a>
+      </div>
+      {% endif %}
+      <div class="card glass"><p class="eyebrow">{{ t('phrase_today') }}</p>{% set others = ['en', 'hi', 'ur']|reject('equalto', lang)|list %}<p class="phrase-big" lang="{{ lang }}">{{ phrase[lang] }}</p><p class="small">{% for o in others %}<span lang="{{ o }}"{{ ' dir="rtl"'|safe if o == 'ur' }}>{{ phrase[o] }}</span>{{ ' · ' if not loop.last }}{% endfor %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <h2>{{ t('what_today') }}</h2>
+  <div class="tile-grid">
+    {% for href, ic, title, sub in [
+      ('/quizzes', 'quiz', 'nav_practice', 'tile_practice'), ('/planner', 'calendar', 'nav_planner', 'tile_planner'),
+      ('/tutor', 'bulb', 'nav_ai_tutor', 'tile_tutor'), ('/portal', 'chat', 'nav_doubts', 'tile_doubts'),
+      ('/tutors', 'users', 'nav_tutors', 'tile_tutors'), ('/scholarships', 'award', 'nav_scholarships', 'tile_scholarships'),
+      ('/courses', 'book', 'nav_courses', 'tile_courses'), ('/careers', 'cap', 'nav_careers', 'tile_careers'),
+      ('/learn', 'abc', 'nav_learn', 'tile_learn'), ('/flashcards', 'cards', 'nav_flashcards', 'tile_flashcards'),
+      ('/donate', 'gift', 'nav_donate', 'tile_donate'), ('/circles', 'users', 'nav_circles', 'tile_circles')] %}
+    <a class="card tile" href="{{ href }}">{{ icon(ic, 24) }}<b>{{ t(title) }}</b><small>{{ t(sub) }}</small></a>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="wrap section two-col">
+  <div>
+    <div class="sec-head"><h2>{{ t('recent_answers') }}</h2><a href="/portal">{{ t('see_all') }} {{ icon('arrow', 16) }}</a></div>
+    {% for d in doubts %}{{ doubt_card(d) }}{% else %}<p class="empty">{{ t('no_doubts') }}</p>{% endfor %}
+    <a class="btn btn-ghost" href="/doubts/ask">{{ icon('plus', 16) }} {{ t('ask_doubt') }}</a>
+  </div>
+  <div>
+    <div class="sec-head"><h2>{{ t('free_sessions') }}</h2><a href="/tutors">{{ t('see_all') }} {{ icon('arrow', 16) }}</a></div>
+    {% for s in slots %}{{ slot_card(s, False) }}{% else %}<p class="empty">{{ t('no_slots') }}</p>{% endfor %}
+    <div class="card stat-strip">
+      <div><b>{{ impact.practice }}</b><span>{{ t('im_practice') }}</span></div>
+      <div><b>{{ impact.answered }}</b><span>{{ t('im_answered') }}</span></div>
+      <div><b>{{ impact.hours }}</b><span>{{ t('im_hours') }}</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section">
+  <div class="card cta-band">
+    <div><h2>{{ t('cta_teach_t') }}</h2><p>{{ t('cta_teach_d') }}</p></div>
+    <div class="row">
+      <a class="btn" href="/signup?wants=teacher">{{ icon('cap', 16) }} {{ t('cta_teacher') }}</a>
+      <a class="btn btn-ghost" href="/donate">{{ icon('gift', 16) }} {{ t('nav_donate') }}</a>
+      <a class="btn btn-ghost" href="/class">{{ icon('quiz', 16) }} {{ t('nav_class') }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

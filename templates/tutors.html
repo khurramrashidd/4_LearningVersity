@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import slot_card, level_select with context %}
+{% block title %}{{ t('nav_tutors') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('tutors_title') }}</h1><p>{{ t('tutors_sub') }}</p></div></section>
+<div class="wrap section">
+  <div class="card safety-card">{{ icon('shield', 22) }}<div><b>{{ t('safety_t') }}</b><ul class="small"><li>{{ t('safety_1') }}</li><li>{{ t('safety_2') }}</li><li>{{ t('safety_3') }}</li><li>{{ t('safety_4') }}</li></ul></div></div>
+  <form class="card filter-bar section" method="get">
+    <select name="subject"><option value="">{{ t('all_subjects') }}</option>{% for s in sv.DOUBT_SUBJECTS %}<option value="{{ s }}" {{ 'selected' if subject == s }}>{{ t('dsub_' ~ s) }}</option>{% endfor %}</select>
+    {{ level_select('level', level) }}<button class="btn" type="submit">{{ icon('search', 16) }} {{ t('filter') }}</button>
+  </form>
+  <div class="card-grid">{% for s in slots %}{{ slot_card(s) }}{% else %}<p class="empty">{{ t('no_slots') }}</p>{% endfor %}</div>
+
+  {% if sv.is_teacher(user) %}
+  <div class="card section" id="my-slots">
+    <h2>{{ icon('plus', 20) }} {{ t('offer_slot') }}</h2>
+    <form class="post-form plain" method="post" action="/tutors/slots">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <div class="grid3">
+        <label class="field">{{ t('date') }}<input type="date" name="date" min="{{ date_local() }}" required></label>
+        <label class="field">{{ t('time') }}<input type="time" name="time" required></label>
+        <label class="field">{{ t('minutes') }}<select name="minutes">{% for m in (30, 45, 60, 90) %}<option>{{ m }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('choose_subject') }}<select name="subject">{% for s in sv.DOUBT_SUBJECTS %}<option value="{{ s }}">{{ t('dsub_' ~ s) }}</option>{% endfor %}</select></label>
+        <label class="field">{{ t('choose_level') }}{{ level_select('level', '') }}</label>
+        <label class="field">{{ t('mode') }}<select name="mode">{% for m in sv.SLOT_MODES %}<option value="{{ m }}">{{ t('mode_' ~ m) }}</option>{% endfor %}</select></label>
+      </div>
+      <div class="grid2">
+        <label class="field">{{ t('slot_language') }}<input name="language" maxlength="40" placeholder="Hindi, English"></label>
+        <label class="field">{{ t('slot_link') }}<input name="link" maxlength="200" placeholder="https://meet.jit.si/..."></label>
+      </div>
+      <label class="field">{{ t('slot_place') }}<input name="place" maxlength="160" placeholder="{{ t('slot_place_ph') }}"></label>
+      <button class="btn" type="submit">{{ t('add_slot') }}</button>
+      <p class="small muted">{{ t('slot_note') }}</p>
+    </form>
+    {% if mine %}<h3>{{ t('my_slots') }}</h3><ul class="rows">{% for s in mine %}<li><span>{{ when(s.start) }} · {{ t('dsub_' ~ s.subject) }} · <span class="state state-{{ s.status }}">{{ t('st_' ~ s.status) }}</span></span>
+      {% if s.status == 'open' %}<form method="post" action="/slots/{{ s.id }}/delete"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn btn-small btn-ghost" type="submit">{{ t('remove') }}</button></form>{% endif %}</li>{% endfor %}</ul>{% endif %}
+    <p><a class="btn btn-small btn-ghost" href="/teach/certificate.pdf" target="_blank">{{ icon('award', 14) }} {{ t('tutor_cert') }}</a></p>
+  </div>
+  {% elif user %}
+  <div class="card section"><p>{{ t('tutor_become') }}</p><a class="btn" href="/profile#verify">{{ icon('cap', 16) }} {{ t('become_teacher') }}</a></div>
+  {% endif %}
+</div>
+{% endblock %}

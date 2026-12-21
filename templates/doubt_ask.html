@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import level_select with context %}
+{% block title %}{{ t('ask_doubt') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('ask_doubt') }}</h1><p>{{ t('ask_sub') }}</p></div></section>
+<div class="wrap section narrow">
+  {% if not user %}<div class="card"><p>{{ t('ask_login') }}</p><a class="btn" href="/login?next=/doubts/ask">{{ t('nav_login') }}</a> <a class="btn btn-ghost" href="/signup">{{ t('nav_signup') }}</a></div>
+  {% else %}
+  <form class="card post-form" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field">{{ t('doubt_title') }}<input name="title" maxlength="160" minlength="8" required value="{{ form.title or '' }}" placeholder="{{ t('doubt_title_ph') }}"></label>
+    <label class="field">{{ t('doubt_body') }}<textarea name="body" rows="5" maxlength="1500" placeholder="{{ t('doubt_body_ph') }}">{{ form.body or '' }}</textarea></label>
+    <div class="grid2">
+      <label class="field">{{ t('choose_subject') }}<select name="subject">{% for s in sv.DOUBT_SUBJECTS %}<option value="{{ s }}" {{ 'selected' if (form.subject or request.args.get('subject')) == s }}>{{ t('dsub_' ~ s) }}</option>{% endfor %}</select></label>
+      <label class="field">{{ t('choose_level') }}{{ level_select('level', form.level or '') }}</label>
+    </div>
+    <label class="checkline"><input type="checkbox" name="anonymous" value="1"> {{ t('ask_anonymous') }}</label>
+    <button class="btn btn-amber" type="submit">{{ icon('send', 16) }} {{ t('post_doubt') }}</button>
+    <p class="small muted">{{ t('ask_rules') }}</p>
+  </form>
+  {% endif %}
+  <p class="small muted">{{ t('ask_try_ai') }} <a href="/tutor">{{ t('nav_ai_tutor') }}</a></p>
+</div>
+{% endblock %}

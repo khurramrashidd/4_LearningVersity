@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% block title %}{{ t('nav_alerts') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap narrow"><h1>{{ t('nav_alerts') }}</h1></div></section>
+<div class="wrap narrow section">
+  {% if rows %}<ul class="rows notes">{% for n in rows %}<li class="{{ 'unread' if not n.read }}"><a href="{{ n.link or '#' }}">{{ icon('bell', 16) }} {{ t(n.key, **n.params) }}</a><small class="muted">{{ ago(n.created) }}</small></li>{% endfor %}</ul>
+  {% else %}<div class="empty"><p>{{ t('alerts_none') }}</p></div>{% endif %}
+  <p class="small muted section">{{ t('alerts_email') }} <a href="/profile">{{ t('nav_profile') }}</a></p>
+</div>
+{% endblock %}

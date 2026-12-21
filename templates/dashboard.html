@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import doubt_card with context %}
+{% block title %}{{ t('nav_dashboard') }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ t('hello', name=user.display_name) }}</h1>
+  <p>{% if sv.is_teacher(user) %}{{ t('role_teacher') }} · {% elif sv.is_ngo(user) %}{{ t('role_ngo') }} · {% endif %}<a class="inline on-dark" href="/profile">{{ t('nav_profile') }}</a></p></div></section>
+<div class="wrap section">
+  <div class="statgrid">
+    <div><b data-streak>0</b><span>{{ t('streak_t') }}</span></div><div><b>{{ stats.doubts }}</b><span>{{ t('stat_doubts') }}</span></div>
+    <div><b>{{ stats.booked }}</b><span>{{ t('stat_booked') }}</span></div><div><b>{{ stats.certs }}</b><span>{{ t('my_certs') }}</span></div>
+    {% if sv.is_teacher(user) %}<div><b>{{ stats.answers }}</b><span>{{ t('stat_answers') }}</span></div><div><b>{{ stats.hours }}</b><span>{{ t('im_hours') }}</span></div>
+    {% else %}<div><b>{{ stats.given }}</b><span>{{ t('stat_given') }}</span></div><div><b>{{ my_circles|length }}</b><span>{{ t('nav_circles') }}</span></div>{% endif %}
+  </div>
+  <div class="tile-grid section">
+    <a class="card tile" href="/daily">{{ icon('target', 22) }}<b>{{ t('nav_daily') }}</b></a>
+    <a class="card tile" href="/planner">{{ icon('calendar', 22) }}<b>{{ t('nav_planner') }}</b></a>
+    <a class="card tile" href="/flashcards">{{ icon('cards', 22) }}<b>{{ t('nav_flashcards') }}</b></a>
+    <a class="card tile" href="/tutor">{{ icon('bulb', 22) }}<b>{{ t('nav_ai_tutor') }}</b></a>
+    {% if sv.is_teacher(user) %}<a class="card tile" href="/teach">{{ icon('cap', 22) }}<b>{{ t('nav_teach') }}</b></a><a class="card tile" href="/class">{{ icon('quiz', 22) }}<b>{{ t('nav_class') }}</b></a>{% endif %}
+  </div>
+  <div class="two-col section">
+    <div>
+      <h2>{{ t('my_bookings') }}</h2>
+      <ul class="rows">{% for b in bookings %}<li><a href="/bookings/{{ b.id }}">{{ when(b.start) }} · {{ t('dsub_' ~ b.subject) }} · {{ user_label(b.teacher if b.user == user.username else b.user) }}</a><span class="state state-{{ b.status }}">{{ t('st_' ~ b.status) }}</span></li>{% else %}<li class="muted">{{ t('no_bookings') }} <a href="/tutors">{{ t('nav_tutors') }}</a></li>{% endfor %}</ul>
+      <h2 class="section">{{ t('my_scholarships') }}</h2>
+      <ul class="rows">{% for s in saved if s.sch %}<li><a href="/scholarships/{{ s.slug }}">{{ tr(s.sch.name) }}</a><small class="muted">{{ day_of(s.deadline) if s.deadline else t('no_deadline') }}</small></li>{% else %}<li class="muted">{{ t('no_saved') }} <a href="/scholarships">{{ t('nav_scholarships') }}</a></li>{% endfor %}</ul>
+      <h2 class="section">{{ t('my_certs') }}</h2>
+      <ul class="rows">{% for c in certs %}<li><span>{{ t(LEVEL_KEYS[c.level or 'g']) }} · {{ c.percent }}%</span><a class="btn btn-small btn-ghost" href="/cert/{{ c.code }}.pdf" target="_blank">PDF</a></li>{% else %}<li class="muted">{{ t('no_certs') }} <a href="/mock">{{ t('nav_mock') }}</a></li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2>{{ t('my_doubts') }}</h2>
+      {% for d in my_doubts %}{{ doubt_card(d) }}{% else %}<p class="muted">{{ t('no_my_doubts') }} <a href="/doubts/ask">{{ t('ask_doubt') }}</a></p>{% endfor %}
+      <h2 class="section">{{ t('nav_circles') }}</h2>
+      <ul class="rows">{% for c in my_circles %}<li><a href="/circles/{{ c.id }}">{{ c.name }}</a><small class="muted">{{ t('members_n', n=c.members|length) }}</small></li>{% else %}<li class="muted"><a href="/circles">{{ t('find_circle') }}</a></li>{% endfor %}</ul>
+      <h2 class="section">{{ t('my_donations') }}</h2>
+      <ul class="rows">{% for d in my_donations %}<li><a href="/donate/{{ d.id }}">{{ d.title }}</a><span class="state state-{{ d.status }}">{{ t('st_' ~ d.status) }}</span></li>{% else %}<li class="muted"><a href="/donate">{{ t('nav_donate') }}</a></li>{% endfor %}</ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

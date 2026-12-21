@@ -1,0 +1,13 @@
+{% from "_icons.html" import icon %}
+{% macro device_note() -%}
+<div class="device-note">{{ icon('shield', 18) }}
+  <div><b>{{ t("device_t") }}</b><p class="small">{{ t('device_d') }}</p>
+  {% if user %}
+  <label class="checkline small"><input type="checkbox" data-sync-toggle> {{ t('sync_label') }}</label>
+  <p class="small muted" data-sync-status></p>
+  {% else %}<p class="small muted">{{ t('sync_login') }} <a href="/login?next={{ request.path }}">{{ t('nav_login') }}</a></p>{% endif %}
+  <div class="row small"><button class="btn btn-ghost btn-small" type="button" data-export>{{ icon('download', 14) }} {{ t('backup') }}</button>
+    <label class="btn btn-ghost btn-small">{{ icon('send', 14) }} {{ t('restore') }}<input type="file" accept="application/json" data-import hidden></label></div>
+  </div>
+</div>
+{%- endmacro %}

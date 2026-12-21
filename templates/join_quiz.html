@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import question_card with context %}
+{% block title %}{{ cq.title }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><h1>{{ cq.title }}</h1><p>{{ t('by_teacher', name=user_label(cq.teacher)) }}{% if cq.minutes %} · {{ t('minutes_n', n=cq.minutes) }}{% endif %}</p></div></section>
+<div class="wrap section narrow">
+  {% if result %}
+  <div class="card score-card" data-result data-mode="class" data-score="{{ result.score }}" data-total="{{ result.total }}">
+    <p class="score-big">{{ result.score }} / {{ result.total }}</p><p class="score-pct">{{ result.percent }}%</p>
+    <p>{{ t('sent_to_teacher', name=name) }}</p>
+    <button class="btn btn-ghost" type="button" data-save-score>{{ icon('bookmark', 16) }} {{ t('save_score') }}</button>
+  </div>
+  {% if cq.show_answers %}{% for r in rows %}{{ question_card(r, loop.index, result) }}{% endfor %}{% endif %}
+  {% elif not cq.open %}
+  <p class="flash flash-info">{{ t('err_quiz_closed') }}</p>
+  {% else %}
+  {% if cq.minutes %}<div class="timer-bar card" data-timer data-minutes="{{ cq.minutes }}">{{ icon('timer', 20) }} <b data-timer-left>{{ cq.minutes }}:00</b></div>{% endif %}
+  <form method="post" class="quiz-form" data-quiz-form data-mock>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label class="field card">{{ t('your_name') }}<input name="name" maxlength="60" required value="{{ name }}"></label>
+    {% for r in rows %}{{ question_card(r, loop.index) }}{% endfor %}
+    <button class="btn btn-block btn-amber" type="submit">{{ icon('send', 18) }} {{ t('submit_answers') }}</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

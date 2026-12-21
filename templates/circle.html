@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import report_box with context %}
+{% block title %}{{ c.name }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/circles">{{ t('nav_circles') }}</a></p><h1>{{ c.name }}</h1><p>{{ c.about }}</p>
+  <p class="on-dark small">{{ t('members_n', n=c.members|length) }} · {{ t('started_by', name=user_label(c.owner)) }}{% if c.status != 'approved' %} · <span class="state state-pending">{{ t('st_pending') }}</span>{% endif %}</p></div></section>
+<div class="wrap section narrow">
+  {% if user %}
+  <form method="post" action="/circles/{{ c.id }}/action" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+    {% if member %}{% if user.username != c.owner %}<input type="hidden" name="do" value="leave"><button class="btn btn-ghost btn-small" type="submit">{{ t('leave') }}</button>{% endif %}
+    {% elif c.status == 'approved' and not c.sample %}<input type="hidden" name="do" value="join"><button class="btn" type="submit">{{ icon('plus', 16) }} {{ t('join_circle') }}</button>{% endif %}
+  </form>
+  {% if member %}
+  <form method="post" action="/circles/{{ c.id }}/action" class="card post-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="post">
+    <label class="field">{{ t('write_post') }}<textarea name="text" rows="3" maxlength="1200" required></textarea></label>
+    <button class="btn" type="submit">{{ icon('send', 16) }} {{ t('post') }}</button><p class="small muted">{{ t('post_rules') }}</p></form>
+  {% endif %}
+  {% else %}<p><a class="btn" href="/login?next={{ request.path }}">{{ t('login_to_join') }}</a></p>{% endif %}
+  {% for p in posts %}
+  <article class="card post-card"><p class="answer-by"><b>{{ user_label(p.user) }}</b> <small class="muted">{{ ago(p.created) }}</small></p><div class="prewrap">{{ p.text }}</div>
+    <div class="row small">{% if user and (user.username in (p.user, c.owner) or is_admin) %}<form method="post" action="/circles/{{ c.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="remove"><input type="hidden" name="post_id" value="{{ p.id }}"><button class="btn btn-small btn-ghost" type="submit">{{ t('remove') }}</button></form>{% endif %}
+    {{ report_box('posts', p.id) }}</div></article>
+  {% else %}<p class="empty">{{ t('no_posts') }}</p>{% endfor %}
+  {{ report_box('circles', c.id) }}
+</div>
+{% endblock %}

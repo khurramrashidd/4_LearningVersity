@@ -1,0 +1,203 @@
+{
+ "checked": "21 December 2026",
+ "note": {
+  "en": "Dates are tentative; always confirm on the official site.",
+  "hi": "तिथियाँ अस्थायी हैं; आधिकारिक साइट पर ज़रूर पुष्टि करें।",
+  "ur": "تاریخیں عارضی ہیں؛ سرکاری سائٹ پر ضرور تصدیق کریں۔"
+ },
+ "items": [
+  {
+   "slug": "jee-main",
+   "name": "JEE Main 2027",
+   "for": {
+    "en": "Engineering (NITs, IIITs) and the first step to JEE Advanced",
+    "hi": "इंजीनियरिंग (एनआईटी, आईआईआईटी) और जेईई एडवांस्ड का पहला चरण",
+    "ur": "انجینئرنگ (این آئی ٹی، آئی آئی آئی ٹی) اور جے ای ای ایڈوانسڈ کا پہلا مرحلہ"
+   },
+   "when": {
+    "en": "Session 1: 20–24 and 28 January 2027. Session 2: 2–7 April 2027 (tentative).",
+    "hi": "सत्र 1: 20–24 और 28 जनवरी 2027। सत्र 2: 2–7 अप्रैल 2027 (अस्थायी)।",
+    "ur": "سیشن 1: 20–24 اور 28 جنوری 2027۔ سیشن 2: 2–7 اپریل 2027 (عارضی)۔"
+   },
+   "url": "https://jeemain.nta.nic.in",
+   "streams": [
+    "pcm"
+   ]
+  },
+  {
+   "slug": "jee-adv",
+   "name": "JEE Advanced",
+   "for": {
+    "en": "Admission to the IITs",
+    "hi": "आईआईटी में प्रवेश",
+    "ur": "آئی آئی ٹی میں داخلہ"
+   },
+   "when": {
+    "en": "Usually May–June, after JEE Main; only top JEE Main candidates can sit it.",
+    "hi": "आमतौर पर मई–जून, जेईई मेन के बाद; केवल शीर्ष जेईई मेन उम्मीदवार बैठ सकते हैं।",
+    "ur": "عام طور پر مئی تا جون، جے ای ای مین کے بعد؛ صرف سرفہرست جے ای ای مین امیدوار شریک ہو سکتے ہیں۔"
+   },
+   "url": "https://jeeadv.ac.in",
+   "streams": [
+    "pcm"
+   ]
+  },
+  {
+   "slug": "neet-ug",
+   "name": "NEET (UG)",
+   "for": {
+    "en": "MBBS, BDS, AYUSH and nursing seats",
+    "hi": "एमबीबीएस, बीडीएस, आयुष और नर्सिंग सीटें",
+    "ur": "ایم بی بی ایس، بی ڈی ایس، آیوش اور نرسنگ نشستیں"
+   },
+   "when": {
+    "en": "Usually early May. The 2027 date had not been announced on 21 December 2026.",
+    "hi": "आमतौर पर मई की शुरुआत। 21 दिसंबर 2026 तक 2027 की तिथि घोषित नहीं हुई थी।",
+    "ur": "عام طور پر مئی کے شروع میں۔ 21 دسمبر 2026 تک 2027 کی تاریخ کا اعلان نہیں ہوا تھا۔"
+   },
+   "url": "https://neet.nta.nic.in",
+   "streams": [
+    "pcb"
+   ]
+  },
+  {
+   "slug": "cuet-ug",
+   "name": "CUET (UG)",
+   "for": {
+    "en": "Undergraduate admission to central and many other universities, in every stream",
+    "hi": "हर स्ट्रीम में केंद्रीय और कई अन्य विश्वविद्यालयों में स्नातक प्रवेश",
+    "ur": "ہر اسٹریم میں مرکزی اور کئی دیگر یونیورسٹیوں میں انڈرگریجویٹ داخلہ"
+   },
+   "when": {
+    "en": "Usually May. The 2027 dates had not been announced on 21 December 2026.",
+    "hi": "आमतौर पर मई। 21 दिसंबर 2026 तक 2027 की तिथियाँ घोषित नहीं हुई थीं।",
+    "ur": "عام طور پر مئی۔ 21 دسمبر 2026 تک 2027 کی تاریخوں کا اعلان نہیں ہوا تھا۔"
+   },
+   "url": "https://cuet.nta.nic.in",
+   "streams": [
+    "pcm",
+    "pcb",
+    "commerce",
+    "arts"
+   ]
+  },
+  {
+   "slug": "clat",
+   "name": "CLAT",
+   "for": {
+    "en": "Five-year law degrees at National Law Universities",
+    "hi": "राष्ट्रीय विधि विश्वविद्यालयों में पाँच वर्षीय कानून डिग्री",
+    "ur": "قومی قانون یونیورسٹیوں میں پانچ سالہ قانون کی ڈگری"
+   },
+   "when": {
+    "en": "Usually held in December for the next year's admission.",
+    "hi": "आमतौर पर अगले वर्ष के प्रवेश के लिए दिसंबर में।",
+    "ur": "عام طور پر اگلے سال کے داخلے کے لیے دسمبر میں۔"
+   },
+   "url": "https://consortiumofnlus.ac.in",
+   "streams": [
+    "arts",
+    "commerce",
+    "pcm",
+    "pcb"
+   ]
+  },
+  {
+   "slug": "nda",
+   "name": "NDA (UPSC)",
+   "for": {
+    "en": "Army, Navy and Air Force officer training after Class 12",
+    "hi": "कक्षा 12 के बाद थल, नौसेना और वायुसेना अधिकारी प्रशिक्षण",
+    "ur": "جماعت 12 کے بعد بری، بحری اور فضائیہ افسر تربیت"
+   },
+   "when": {
+    "en": "Twice a year (usually April and September).",
+    "hi": "साल में दो बार (आमतौर पर अप्रैल और सितंबर)।",
+    "ur": "سال میں دو بار (عام طور پر اپریل اور ستمبر)۔"
+   },
+   "url": "https://upsc.gov.in",
+   "streams": [
+    "pcm",
+    "arts",
+    "commerce",
+    "pcb"
+   ]
+  },
+  {
+   "slug": "cmat",
+   "name": "CMAT 2027",
+   "for": {
+    "en": "MBA and PGDM admission",
+    "hi": "एमबीए और पीजीडीएम प्रवेश",
+    "ur": "ایم بی اے اور پی جی ڈی ایم داخلہ"
+   },
+   "when": {
+    "en": "7 February 2027 (tentative).",
+    "hi": "7 फ़रवरी 2027 (अस्थायी)।",
+    "ur": "7 فروری 2027 (عارضی)۔"
+   },
+   "url": "https://cmat.nta.nic.in",
+   "streams": [
+    "ug"
+   ]
+  },
+  {
+   "slug": "cuet-pg",
+   "name": "CUET (PG) 2027",
+   "for": {
+    "en": "Master's admission to central and other universities",
+    "hi": "केंद्रीय और अन्य विश्वविद्यालयों में मास्टर्स प्रवेश",
+    "ur": "مرکزی اور دیگر یونیورسٹیوں میں ماسٹرز داخلہ"
+   },
+   "when": {
+    "en": "March 2027 (tentative dates through 25 March).",
+    "hi": "मार्च 2027 (25 मार्च तक की अस्थायी तिथियाँ)।",
+    "ur": "مارچ 2027 (25 مارچ تک کی عارضی تاریخیں)۔"
+   },
+   "url": "https://exams.nta.ac.in/CUET-PG/",
+   "streams": [
+    "ug"
+   ]
+  },
+  {
+   "slug": "nmms",
+   "name": "NMMS",
+   "for": {
+    "en": "National Means-cum-Merit Scholarship for Class 8 students",
+    "hi": "कक्षा 8 के छात्रों के लिए राष्ट्रीय साधन-सह-योग्यता छात्रवृत्ति",
+    "ur": "جماعت 8 کے طلبہ کے لیے نیشنل مینز کم میرٹ اسکالرشپ"
+   },
+   "when": {
+    "en": "Held by each state, usually November–December.",
+    "hi": "हर राज्य आयोजित करता है, आमतौर पर नवंबर–दिसंबर।",
+    "ur": "ہر ریاست منعقد کرتی ہے، عام طور پر نومبر تا دسمبر۔"
+   },
+   "url": "https://dsel.education.gov.in/scheme/nmmss",
+   "streams": [
+    "school"
+   ]
+  },
+  {
+   "slug": "polytechnic",
+   "name": {
+    "en": "Polytechnic and ITI admission",
+    "hi": "पॉलिटेक्निक और आईटीआई प्रवेश",
+    "ur": "پولی ٹیکنک اور آئی ٹی آئی داخلہ"
+   },
+   "for": {
+    "en": "Diplomas and trade certificates after Class 10",
+    "hi": "कक्षा 10 के बाद डिप्लोमा और ट्रेड प्रमाणपत्र",
+    "ur": "جماعت 10 کے بعد ڈپلومہ اور ٹریڈ سرٹیفکیٹ"
+   },
+   "when": {
+    "en": "Run by each state, usually April to July.",
+    "hi": "हर राज्य चलाता है, आमतौर पर अप्रैल से जुलाई।",
+    "ur": "ہر ریاست چلاتی ہے، عام طور پر اپریل سے جولائی۔"
+   },
+   "url": "https://www.skillindiadigital.gov.in",
+   "streams": [
+    "school"
+   ]
+  }
+ ]
+}

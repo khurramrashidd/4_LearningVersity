@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% from "_icons.html" import icon %}
+{% from "_bits.html" import share with context %}
+{% block title %}{{ cq.title }} · {{ APP_NAME }}{% endblock %}
+{% block content %}
+<section class="pagehead"><div class="wrap"><p class="eyebrow on-dark"><a href="/class">{{ t('nav_class') }}</a></p><h1>{{ cq.title }}</h1></div></section>
+<div class="wrap section">
+  <div class="card code-share">
+    <div><span class="muted">{{ t('join_code') }}</span><b class="code-xl">{{ cq.code }}</b><p class="small">{{ t('join_tell', url=APP_URL ~ '/join') }}</p></div>
+    {{ share(APP_URL ~ '/join/' ~ cq.code, t('join_share', title=cq.title)) }}
+    <div class="row">
+      <form method="post" action="/class/{{ cq.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="{{ 'close' if cq.open else 'open' }}"><button class="btn btn-small" type="submit">{{ t('close_quiz') if cq.open else t('open_quiz') }}</button></form>
+      <a class="btn btn-small btn-ghost" href="/class/{{ cq.id }}.csv">{{ icon('download', 14) }} CSV</a>
+      <form method="post" action="/class/{{ cq.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="do" value="delete"><button class="btn btn-small btn-ghost" type="submit" data-confirm="{{ t('confirm_delete') }}">{{ t('delete') }}</button></form>
+    </div>
+  </div>
+  <h2 class="section">{{ t('results') }} ({{ attempts|length }})</h2>
+  {% if attempts %}
+  <div class="statgrid"><div><b>{{ (attempts|sum(attribute='percent') / attempts|length)|round|int }}%</b><span>{{ t('class_avg') }}</span></div><div><b>{{ attempts|selectattr('percent', 'ge', 60)|list|length }}</b><span>{{ t('passed_60') }}</span></div><div><b>{{ questions|length }}</b><span>{{ t('questions') }}</span></div></div>
+  <div class="table-wrap"><table><thead><tr><th>{{ t('name') }}</th><th>{{ t('score') }}</th><th>%</th><th>{{ t('submitted') }}</th></tr></thead><tbody>
+  {% for a in attempts %}<tr><td>{{ a.name }}{% if a.user %} <small class="muted">@{{ a.user }}</small>{% endif %}</td><td>{{ a.score }}/{{ a.total }}</td><td>{{ a.percent }}</td><td>{{ when(a.created) }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">{{ t('no_attempts') }}</p>{% endif %}
+  <h2 class="section">{{ t('questions') }}</h2>
+  <ol class="small q-preview">{% for q in questions %}<li>{{ tr(q.q) }} <span class="muted">({{ t('answer') }}: {{ tr(q.opts[q.ans]) }})</span></li>{% endfor %}</ol>
+</div>
+{% endblock %}
