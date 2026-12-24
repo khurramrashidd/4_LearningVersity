@@ -50,7 +50,7 @@ T2 = {
     "no_questions": ("No questions for this choice yet.", "इस विकल्प के लिए अभी प्रश्न नहीं हैं।", "اس انتخاب کے لیے ابھی سوالات نہیں ہیں۔"),
     "bank_note": ('{n} checked questions, written by our team and verified teachers.', '{n} जाँचे गए प्रश्न, हमारी टीम और सत्यापित शिक्षकों के लिखे।', '{n} جانچے گئے سوالات، ہماری ٹیم اور تصدیق شدہ اساتذہ کے لکھے۔'),
     "from_bank": ("From our question bank", "हमारे प्रश्न बैंक से", "ہمارے سوالاتی بینک سے"),
-    "trivia_t": ("Extra GK from Open Trivia DB", "Open Trivia DB से अतिरिक्त सामान्य ज्ञान", "Open Trivia DB سے اضافی معلومات عامہ"),
+    "trivia_t": ("Extra GK from Open Trivia DB (CC BY-SA 4.0)", "Open Trivia DB (CC BY-SA 4.0) से अतिरिक्त सामान्य ज्ञान", "Open Trivia DB (CC BY-SA 4.0) سے اضافی معلومات عامہ"),
     "trivia_d": ("Free English questions from a world-wide quiz database. Not checked by us, so treat them as fun.", "दुनिया भर के क्विज़ डेटाबेस से मुफ़्त अंग्रेज़ी प्रश्न। हमने नहीं जाँचे, इसलिए मज़े के लिए लें।", "دنیا بھر کے کوئز ڈیٹا بیس سے مفت انگریزی سوالات۔ ہم نے نہیں جانچے، اس لیے تفریح کے طور پر لیں۔"),
     "trivia_go": ("Get 10 questions", "10 प्रश्न लाएँ", "10 سوالات لائیں"),
     "trivia_general": ("General", "सामान्य", "عام"),

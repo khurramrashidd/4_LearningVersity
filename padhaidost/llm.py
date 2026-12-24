@@ -1,7 +1,8 @@
 """Text AI for the PadhaiDost helpers (post writer, safety explainer, leftover recipes).
 
 Order: Pollinations (free, no key) -> Cloudflare Workers AI -> Groq ->
-Gemini -> built-in rules. Services without a key are skipped; any failure
+built-in rules. Gemini is left out on purpose: Google's Gemini API terms do not allow apps that people under 18 are likely to use
+(https://ai.google.dev/gemini-api/terms). Services without a key are skipped; any failure
 moves on to the next one, and the caller's built-in rules always answer.
 """
 
@@ -17,7 +18,6 @@ import httpx
 from . import config
 from .net import POLLINATIONS_GATE, ServiceError, Skip, client, error_text, pollinations_gap
 
-GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta"
 GROQ_BASE = "https://api.groq.com/openai/v1"
 CF_BASE = "https://api.cloudflare.com/client/v4/accounts"
 POLLINATIONS_TEXT = "https://text.pollinations.ai/"
@@ -29,10 +29,9 @@ PROVIDER_LABELS = {
     "pollinations": "Pollinations (free)",
     "cloudflare": "Cloudflare Workers AI",
     "groq": "Groq",
-    "gemini": "Gemini",
     "rules": "Built-in rules (no AI)",
 }
-ORDER = ["pollinations", "cloudflare", "groq", "gemini"]
+ORDER = ["pollinations", "cloudflare", "groq"]
 
 
 @dataclass
@@ -122,49 +121,6 @@ def groq_chat(system: str, user: str, max_tokens: int, transport=None) -> str:
         return r.json()["choices"][0]["message"].get("content") or ""
 
 
-_gemini_model: dict[str, str] = {}
-
-
-def gemini_chat(system: str, user: str, max_tokens: int, transport=None) -> str:
-    key = config.gemini_key()
-    if not key:
-        raise Skip("no Gemini key")
-    model = _gemini_model.get("id", config.GEMINI_MODEL())
-    body = {
-        "systemInstruction": {"parts": [{"text": system}]},
-        "contents": [{"role": "user", "parts": [{"text": user}]}],
-        "generationConfig": {"temperature": 0.4, "maxOutputTokens": max(2048, max_tokens)},
-    }
-    with client(transport) as c:
-        r = c.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key}, json=body)
-        if r.status_code == 404:
-            replacement = _pick_gemini(c, key)
-            if replacement and replacement != model:
-                _gemini_model["id"] = replacement
-                r = c.post(f"{GEMINI_BASE}/models/{replacement}:generateContent",
-                           headers={"x-goog-api-key": key}, json=body)
-        _raise(r, "Gemini")
-        parts = r.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
-        return "".join(p.get("text", "") for p in parts if not p.get("thought"))
-
-
-def _pick_gemini(c: httpx.Client, key: str) -> str | None:
-    r = c.get(f"{GEMINI_BASE}/models", params={"pageSize": 200}, headers={"x-goog-api-key": key})
-    if r.status_code >= 400:
-        return None
-    bad = ("image", "tts", "audio", "live", "embedding", "preview", "exp", "thinking", "robotics", "computer")
-    names = [m.get("name", "").removeprefix("models/") for m in r.json().get("models", [])
-             if "generateContent" in m.get("supportedGenerationMethods", [])]
-    names = [n for n in names if "flash" in n and not any(b in n for b in bad)]
-
-    def version(n: str) -> float:
-        m = re.search(r"\d+(?:\.\d+)?", n)
-        return float(m.group()) if m else 0.0
-
-    names.sort(key=lambda n: (version(n), "lite" not in n), reverse=True)
-    return names[0] if names else None
-
-
 def _raise(r: httpx.Response, name: str) -> None:
     if r.status_code >= 400:
         raise ServiceError(f"{name}: {error_text(r)}", r.status_code)
@@ -174,7 +130,6 @@ PROVIDERS: dict[str, Callable[..., str]] = {
     "pollinations": pollinations_chat,
     "cloudflare": cloudflare_chat,
     "groq": groq_chat,
-    "gemini": gemini_chat,
 }
 
 
@@ -184,7 +139,6 @@ def configured() -> dict[str, bool]:
         "pollinations": True,
         "cloudflare": bool(account and token),
         "groq": bool(config.groq_key()),
-        "gemini": bool(config.gemini_key()),
     }
 
 

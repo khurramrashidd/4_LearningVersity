@@ -135,6 +135,6 @@ def scripted_ai(monkeypatch):
         return state["reply"]
 
     monkeypatch.setitem(llm.PROVIDERS, "pollinations", fake)
-    for name in ("cloudflare", "groq", "gemini"):
+    for name in ("cloudflare", "groq"):
         monkeypatch.setitem(llm.PROVIDERS, name, lambda *a, **k: (_ for _ in ()).throw(llm.Skip("off")))
     return state

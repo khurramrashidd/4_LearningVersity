@@ -30,3 +30,8 @@ Rebuilt from LearningVersity by Ibtidaa Tech. Same repo, same Render service and
 ### Removed
 - `portal.db` (data now lives in Firestore or a local SQLite file that git ignores), the old `static/css/style.css`,
   and the `home.html` and `literacy_tracker.html` templates (replaced by new pages).
+
+### Licence update, December 2026
+
+- Gemini removed: its terms do not allow apps that people under 18 are likely to use.
+- Open Trivia DB credited with its licence (CC BY-SA 4.0).

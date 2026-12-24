@@ -34,7 +34,7 @@ with [SubsidySaathi](https://one-subsidy-awareness-app.onrender.com), [RotiBank]
 - **Daily challenge**: five questions a day, the same for everyone at a level, with a day streak and badges.
 - **Mock tests**: 20 questions in 20 minutes with a timer that submits by itself. Score 60% or more while signed in and
   you get a **PDF certificate with a code anyone can check** at `/verify`.
-- **AI practice** on any topic, with the checked bank as a fallback, and extra GK from **Open Trivia DB**.
+- **AI practice** on any topic, with the checked bank as a fallback, and extra GK from **[Open Trivia DB](https://opentdb.com)** (CC BY-SA 4.0).
 - **Printable worksheets** (PDF) with an optional answer key, in all three languages.
 
 ### Learn on your own
@@ -158,7 +158,7 @@ Google sign-in verified by Firebase, so nobody can claim them with a password ac
 | `PADHAIDOST_APP_URL` | Public address, if not on Render (Render's own address is picked up by itself) |
 | `PADHAIDOST_NO_SAMPLES=1` | Do not add sample data to an empty database |
 | `PADHAIDOST_DB` | Path of the local SQLite file |
-| `POLLINATIONS_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`, `GROQ_API_KEY`, `GEMINI_API_KEY` | Faster or more reliable AI tutor (free tiers; works without any) |
+| `POLLINATIONS_API_KEY`, `CLOUDFLARE_ACCOUNT_ID` + `CLOUDFLARE_API_TOKEN`, `GROQ_API_KEY` | Faster or more reliable AI tutor (free tiers; works without any) |
 | `PADHAIDOST_AI_OFFLINE=1` | Turn the AI tutor off (the question bank still answers) |
 | `PADHAIDOST_*_PER_HOUR` | Per-visitor limits (AI, checks, data, PDF, posts, sign-in, sync) |
 
@@ -211,7 +211,7 @@ padhaidost/
   services.py              accounts, verification, doubts, tutoring, donations, class quizzes, circles, moderation
   web.py                   pages, old LearningVersity routes, API, PWA
   store.py                 SQLite or Firestore with an in-memory cache
-  ai.py, llm.py            AI tutor and AI practice with safety checks (Pollinations, Cloudflare, Groq, Gemini)
+  ai.py, llm.py            AI tutor and AI practice with safety checks (Pollinations, Cloudflare, Groq)
   edudata.py, pdf.py, alerts.py, guard.py, i18n.py, i18n_text.py (+ _t1-_t4.py), samples.py, config.py, mcp_server.py
 data/                      questions (EN/HI/UR), scholarships, courses, exams, careers, literacy, lessons, decks
 templates/, static/        pages, CSS, JS (app.js, tools.js, sw.js), icons
