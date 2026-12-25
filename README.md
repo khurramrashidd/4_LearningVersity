@@ -237,4 +237,7 @@ Built by **Khurram Rashid**, Founder & CEO of **Ibtidaa Tech**.
 [ibtidaatech.com](https://ibtidaatech.com) · [GitHub](https://github.com/khurramrashidd) ·
 [LinkedIn](https://linkedin.com/in/khurramrashidd)
 
-MIT License.
+## Licence
+
+© 2026 Ibtidaa Tech. All rights reserved. The code is here to read. To use, copy or change it, ask ibtidaatech@gmail.com
+first. Parts made by others keep their own licences. See [LICENSE](LICENSE).
